@@ -2,6 +2,12 @@
   "name": "arc-base-bridge",
   "private": true,
   "version": "1.0.0",
+  "description": "Bridge USDC between EVM testnets with Circle CCTP and the Circle App Kit.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slippage7/rail-bridge-arc.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
