@@ -97,8 +97,23 @@ Then open the `localhost` link that is printed.
 - `src/main.ts`: wallet connection, network switching, balances, validation and the App Kit bridge flow.
 - `src/chains.json`: chain data (IDs, RPCs, explorers, gas tokens, USDC addresses).
 - `src/style.css`: design system, themes and animations.
+- `src/i18n.ts` and `src/locales/`: English and Turkish strings (both files must keep the same keys).
+- `contracts/RailReceipts.sol`: the receipts contract deployed on Arc Testnet.
+- `.github/`: CI (typecheck and build), a weekly chain check and Dependabot configuration.
 - `scripts/`: chain check, fee proof and UI test scripts.
   
+## Development
+
+```bash
+npm install
+npm run dev          # local dev server
+npm run typecheck    # TypeScript check
+npm run build        # production build into dist/
+npm run check:chains # compare chains.json with Circle App Kit and the live RPCs
+```
+
+Node 20.19+ or 22.12+ is required (`.nvmrc` pins 22). CI runs the typecheck and the build on every push and pull request.
+
 ## Deployed contracts
 
 | Name | Network | Address |
