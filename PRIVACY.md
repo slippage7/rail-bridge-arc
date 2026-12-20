@@ -31,4 +31,4 @@ You can use Rail without connecting a wallet (you will only see the form). You c
 
 ## Changes and contact
 
-If this policy changes, the new version will be published in this repository with a new date. For questions, open an issue at <https://github.com/slippage7/rail-bridge-arc/issues>.
+If this policy changes, the new version will be published in this repository with a new date. For questions, write to <railbridge.arc@gmail.com> or open an issue at <https://github.com/slippage7/rail-bridge-arc/issues>.

@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.png" alt="Rail: move USDC between testnets, natively" width="100%" /></a>
+</p>
+
 # Rail
 
 <p align="center">
@@ -158,7 +162,7 @@ Testnet only. Tokens on these networks have no real value. Never send mainnet fu
 
 ## Contact
 
-Questions and bug reports: [GitHub issues](https://github.com/slippage7/rail-bridge-arc/issues). Security problems: use a [private security advisory](https://github.com/slippage7/rail-bridge-arc/security/advisories/new), not a public issue.
+E-mail: [railbridge.arc@gmail.com](mailto:railbridge.arc@gmail.com). Bug reports and questions: [GitHub issues](https://github.com/slippage7/rail-bridge-arc/issues). Security problems: use a [private security advisory](https://github.com/slippage7/rail-bridge-arc/security/advisories/new), not a public issue.
 
 ## License
 
