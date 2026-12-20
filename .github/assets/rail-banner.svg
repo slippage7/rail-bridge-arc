@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c7dff"/><stop offset="0.55" stop-color="#4f7bff"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.15" cy="0.2" r="0.6"><stop offset="0" stop-color="#6d6ffb" stop-opacity="0.35"/><stop offset="1" stop-color="#6d6ffb" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.95" r="0.6"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.25"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/></pattern>
+    <filter id="blur" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630"><feGaussianBlur stdDeviation="26"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="#070b14"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+
+  <rect x="112" y="184" width="186" height="186" rx="56" fill="#4f7bff" fill-opacity="0.5" filter="url(#blur)"/>
+  <g transform="translate(96 150) scale(3.4)">
+    <rect width="64" height="64" rx="18" fill="url(#g)"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 41C14 17 50 17 50 41" stroke-width="5.6"/>
+      <path d="M14 41H50" stroke-width="3.4" opacity="0.5"/>
+    </g>
+    <circle cx="14" cy="41" r="6" fill="#fff"/><circle cx="50" cy="41" r="6" fill="#fff"/>
+    <circle cx="14" cy="41" r="2.3" fill="#4f7bff"/><circle cx="50" cy="41" r="2.3" fill="#4f7bff"/>
+  </g>
+
+  <g font-family="Inter, 'Inter Display', sans-serif">
+    <text x="352" y="285" font-size="128" font-weight="700" letter-spacing="-4" fill="#f4f6fb">Rail</text>
+    <text x="356" y="352" font-size="38" font-weight="500" fill="#c9d1e0">Move USDC between testnets, natively.</text>
+    <g font-size="24" font-weight="600" fill="#c9d1e0">
+      <rect x="356" y="396" width="190" height="52" rx="26" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="451" y="430" text-anchor="middle">25 testnets</text>
+      <rect x="562" y="396" width="270" height="52" rx="26" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="697" y="430" text-anchor="middle">Native USDC · CCTP</text>
+      <rect x="848" y="396" width="200" height="52" rx="26" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="948" y="430" text-anchor="middle">Open source</text>
+    </g>
+    <text x="96" y="560" font-size="28" font-weight="500" fill="#9aa5b8">railbridge.online</text>
+    <text x="1104" y="560" font-size="22" font-weight="500" fill="#9aa5b8" text-anchor="end">Testnet only · MIT License</text>
+  </g>
+</svg>

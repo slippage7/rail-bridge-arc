@@ -28,4 +28,6 @@ Rail is a testnet tool, so the funds at stake have no real value. Still, it help
 
 Rail does not give financial, legal or tax advice. Never use it with funds you cannot afford to lose, and never send mainnet funds to a testnet address.
 
+Questions: <railbridge.arc@gmail.com>.
+
 See also: [Terms of Use](./TERMS.md), [Privacy Policy](./PRIVACY.md), [Security](./SECURITY.md).

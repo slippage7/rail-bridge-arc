@@ -6,10 +6,13 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 
 ### Added
 - `PRIVACY.md`, `TERMS.md` and `RISK.md`, plus a more detailed `SECURITY.md`.
-- Footer links to the privacy policy, terms, risks, security policy, changelog and contact (GitHub issues), in English and Turkish.
+- Footer links to the privacy policy, terms, risks, security policy, changelog and contact (e-mail), in English and Turkish.
 - README badges and links to the live site and to the policy documents.
+- New Rail emblem (an arch bridging two chains): header mark, favicon, Apple touch icon, README banner and social preview image (`og.png`) with Open Graph and Twitter card tags.
+- Contact e-mail address (railbridge.arc@gmail.com).
 
 ### Changed
+- The footer "Contact" link now opens an e-mail to the contact address.
 - The "Source code" link and the package name now use the repository's current name, `rail-bridge-arc` (they still said `arc-base-bridge`).
 
 ## [1.0.0]
