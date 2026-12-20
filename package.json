@@ -1,5 +1,5 @@
 {
-  "name": "arc-base-bridge",
+  "name": "rail-bridge-arc",
   "private": true,
   "version": "1.0.0",
   "description": "Bridge USDC between EVM testnets with Circle CCTP and the Circle App Kit.",

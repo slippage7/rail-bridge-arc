@@ -1,6 +1,37 @@
 # Security
 
-Rail is a testnet-only tool. It never asks for a private key: your wallet signs every transaction.
+Rail is a testnet-only tool. This page explains how it is built and how to report a security problem.
 
-- Do not use a key that holds real funds with `npm run proof` (see `.env.example`).
-- If you find a security problem, please open a private security advisory on GitHub instead of a public issue.
+## How Rail is built
+
+- **Self-custody.** Rail never asks for a private key or seed phrase. Every transaction is signed in your own wallet, and Rail has no signing authority over it.
+- **No backend.** Rail is a static site. It has no server, database or user accounts, and it stores no user data except four small preference values in your browser (see [PRIVACY.md](./PRIVACY.md)).
+- **No custom bridge contracts.** Bridging is done with Circle's official, open-source App Kit and CCTP contracts. Rail does not hold funds in any contract of its own.
+- **No trackers.** There is no analytics and no third-party script. The font and chain logos are self-hosted.
+- **Input checks.** Amounts are validated (positive, at most 6 decimals, not above your balance) and the source and destination chains are checked before a transfer starts.
+- **Wallet requests.** Rail asks your wallet to switch to the source chain, or to add it with the right RPC, explorer and gas token if the wallet does not know it.
+- **Chain data checks.** A weekly workflow (`npm run check:chains`) confirms that every chain's RPC returns the right chain ID and that every USDC contract reports 6 decimals.
+- **Dependencies.** Versions are pinned in `package-lock.json`, CI installs with `npm ci`, and Dependabot proposes updates weekly. CI runs the type check and the build on every push and pull request.
+- **Scripts.** `npm run proof` only asks App Kit for fee estimates. Never put a key that holds real funds in `.env` (see `.env.example`).
+
+## What Rail is not
+
+- Rail's code has **not been independently audited**.
+- `contracts/RailReceipts.sol` is experimental, not audited and not used by the app. Anyone can write to it (see [RISK.md](./RISK.md)).
+
+## Reporting a vulnerability
+
+Please report problems privately, not in a public issue:
+
+1. Open a private security advisory at <https://github.com/slippage7/rail-bridge-arc/security/advisories/new>.
+2. Include a description, the steps to reproduce it and the affected chain, browser or wallet if relevant.
+
+Please allow reasonable time for a fix before any public disclosure. Reports about the testnets, Circle's services or wallets themselves should go to their own maintainers.
+
+## Scope
+
+In scope: the code in this repository and the site at <https://www.railbridge.online> (for example, XSS, wrong chain or contract data, unsafe wallet requests, leaking of secrets).
+
+Out of scope: faucet limits, testnet outages, issues in third-party services and social-engineering attacks.
+
+See also: [Terms of Use](./TERMS.md), [Risks](./RISK.md), [Privacy Policy](./PRIVACY.md).

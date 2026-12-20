@@ -1,11 +1,33 @@
 # Rail
 
+<p align="center">
+  <a href="https://www.railbridge.online"><img alt="Live on testnets" src="https://img.shields.io/badge/app-railbridge.online-3D5AF1?style=flat-square" /></a>
+  <img alt="Testnet only" src="https://img.shields.io/badge/network-testnet_only-F59E0B?style=flat-square" />
+  <img alt="25 testnets" src="https://img.shields.io/badge/testnets-25-22C55E?style=flat-square" />
+  <a href="./CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3D5AF1?style=flat-square" /></a>
+  <a href="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8A92B4?style=flat-square" /></a>
+</p>
+
+**Move USDC between testnets, natively.**
+
 Rail is a small, open-source web app for moving **USDC between EVM testnets** with Circle's
 Cross-Chain Transfer Protocol (CCTP). USDC is burned on the chain you send from and Circle mints
 the same amount on the chain you send to: no wrapped tokens and no liquidity pools.
 
 It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the official
 [Circle App Kit](https://developers.circle.com/app-kit). It has no trackers or analytics, and the font is self-hosted.
+
+**App:** [railbridge.online](https://www.railbridge.online) · **CCTP docs:** [developers.circle.com/cctp](https://developers.circle.com/cctp) · **Arc docs:** [docs.arc.io](https://docs.arc.io) · **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
+
+> Rail is an independent project. It is not a Circle product and is not endorsed by Circle or by any chain named here. See the [Terms](./TERMS.md).
+
+## Why Rail
+
+- **Native USDC.** Circle burns USDC on the source chain and mints it on the destination chain. Nothing is wrapped, locked or pooled.
+- **Self-custody.** Rail never asks for a private key. Your wallet signs every transaction, and Rail charges no fee.
+- **One interface, 25 testnets.** Including Arc Testnet, where gas is paid in USDC.
+- **Open and private.** MIT-licensed, no backend, no trackers, no cookies. See the [Privacy Policy](./PRIVACY.md).
 
 ## Features
 
@@ -100,6 +122,7 @@ Then open the `localhost` link that is printed.
 - `src/i18n.ts` and `src/locales/`: English and Turkish strings (both files must keep the same keys).
 - `contracts/RailReceipts.sol`: the receipts contract deployed on Arc Testnet.
 - `.github/`: CI (typecheck and build), a weekly chain check and Dependabot configuration.
+- `PRIVACY.md`, `TERMS.md`, `RISK.md`, `SECURITY.md`, `CHANGELOG.md`: policies and release notes.
 - `scripts/`: chain check, fee proof and UI test scripts.
   
 ## Development
@@ -125,6 +148,17 @@ RailReceipts records bridge receipts on-chain (source chain, destination chain, 
 ## Disclaimer
 
 Testnet only. Tokens on these networks have no real value. Never send mainnet funds to a testnet address.
+
+## Policies
+
+- [Privacy Policy](./PRIVACY.md): what the app stores and which services it talks to.
+- [Terms of Use](./TERMS.md): what Rail is, and what it is not.
+- [Risks](./RISK.md): delays, interrupted transfers, testnet changes and the experimental contract.
+- [Security](./SECURITY.md): how Rail is built and how to report a vulnerability privately.
+
+## Contact
+
+Questions and bug reports: [GitHub issues](https://github.com/slippage7/rail-bridge-arc/issues). Security problems: use a [private security advisory](https://github.com/slippage7/rail-bridge-arc/security/advisories/new), not a public issue.
 
 ## License
 
