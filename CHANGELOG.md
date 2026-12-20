@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to Rail are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Rail uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- `PRIVACY.md`, `TERMS.md` and `RISK.md`, plus a more detailed `SECURITY.md`.
+- Footer links to the privacy policy, terms, risks, security policy, changelog and contact (GitHub issues), in English and Turkish.
+- README badges and links to the live site and to the policy documents.
+
+### Changed
+- The "Source code" link and the package name now use the repository's current name, `rail-bridge-arc` (they still said `arc-base-bridge`).
+
+## [1.0.0]
+
+First public version.
+
+### Added
+- USDC bridge between 25 EVM testnets with Circle CCTP and the Circle App Kit: native USDC, no wrapped tokens, no liquidity pools.
+- Chain picker with search (name, chain ID, gas token), self-hosted chain logos and a swap button.
+- Wallet connection in the header with automatic network switching (and adding the chain when the wallet does not know it).
+- USDC and gas balance display, with a warning when gas is missing.
+- Amount validation (positive, at most 6 decimals, not above the balance).
+- Step-by-step progress (approve, burn, attestation, mint) and an activity log linked to the block explorers.
+- English and Turkish interface, dark and light themes, responsive layout.
+- Scripts: `check:chains`, `proof` and `verify:ui`; CI (type check and build), a weekly chain check and Dependabot.
+- Experimental `RailReceipts` contract on Arc Testnet (not used by the app).
