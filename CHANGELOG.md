@@ -8,7 +8,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 - `PRIVACY.md`, `TERMS.md` and `RISK.md`, plus a more detailed `SECURITY.md`.
 - Footer links to the privacy policy, terms, risks, security policy, changelog and contact (e-mail), in English and Turkish.
 - README badges and links to the live site and to the policy documents.
-- New Rail emblem (an arch bridging two chains): header mark, favicon, Apple touch icon, README banner and social preview image (`og.png`) with Open Graph and Twitter card tags.
+- New Rail emblem: a suspension bridge between two towers, with a glow and a light pulse that travels along the cable. It is animated in the site header and in the README banner (`prefers-reduced-motion` turns the animation off). Also used for the favicon, Apple touch icon, README banner and social preview image (`og.png`) with Open Graph and Twitter card tags. Standalone files: `public/logo-mark.svg` and `public/logo-mark-animated.svg`.
 - Contact e-mail address (railbridge.arc@gmail.com).
 
 ### Changed

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.png" alt="Rail: move USDC between testnets, natively" width="100%" /></a>
+  <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.svg" alt="Rail: move USDC between testnets, natively" width="100%" /></a>
 </p>
 
 # Rail
