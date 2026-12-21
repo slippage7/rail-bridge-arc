@@ -7,7 +7,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [1.1.0]
 
 ### Added
-- **Mainnet support.** A Testnet | Mainnet switch in the header (the choice is kept in the page address, `?network=mainnet`). Testnet stays the default. Mainnet lists the 25 chains that Circle's App Kit can bridge (Arc, Base, Ethereum, Arbitrum, Optimism and more) and keeps a separate remembered route.
+- **Mainnet support.** A Testnet | Mainnet switch in the bridge card (the choice is kept in the page address, `?network=mainnet`). Testnet stays the default. Mainnet lists the 25 chains that Circle's App Kit can bridge (Arc, Base, Ethereum, Arbitrum, Optimism and more) and keeps a separate remembered route.
 - Mainnet safeguards: a notice about real funds, and the bridge button stays disabled until you tick a confirmation, again for every transfer. The received amount is shown as "Up to ..." because Circle's fast transfer can take a small fee.
 - `src/chains.mainnet.json` and `npm run gen:chains:mainnet` to rebuild it from App Kit; `npm run check:chains` now checks both networks.
 

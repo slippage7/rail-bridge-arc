@@ -60,6 +60,13 @@ let ARC_KEY = NETWORKS[network].arcKey;
 const USDC_DECIMALS = 6;
 const toHexId = (id: number) => `0x${id.toString(16)}`;
 const txUrl = (c: ChainInfo, hash: string) => c.explorerTx.replace("{hash}", hash);
+// Address pages keep the path in explorerTx (for example /c-chain, /en-US/explorer, /xlayer).
+// Taking URL.origin would drop that path. Transaction links already use explorerTx.
+function addressUrl(c: ChainInfo, address: string): string {
+  const stripped = c.explorerTx.replace(/\/(?:tx|transaction)\/\{hash\}\/?$/, "");
+  const base = (stripped === c.explorerTx ? c.explorer : stripped).replace(/\/$/, "");
+  return `${base}/address/${address}`;
+}
 const gasLabel = (c: ChainInfo): Msg => msg("gas.label", { symbol: c.nativeCurrency.symbol, chain: c.name });
 
 // Rough attestation time. Circle Fast Transfer is usually under a minute;
@@ -238,6 +245,10 @@ const heroPill = $("hero-pill");
 const helpTitle = $("help-title");
 const helpDesc = $("help-desc");
 const helpFaucet = $("help-faucet");
+const navFaucet = $("nav-faucet");
+const navExplorer = $<HTMLAnchorElement>("nav-explorer");
+const footerFaucet = $("footer-faucet");
+const footerExplorer = $<HTMLAnchorElement>("footer-explorer");
 const footerDisclaimer = $("footer-disclaimer");
 
 setText($("meta-title"), "meta.title", { others: CHAINS.length - 1 });
@@ -257,7 +268,13 @@ function applyNetworkUi() {
   setText(heroPill, main ? "hero.pillMainnet" : "hero.pill", { count: CHAINS.length });
   setText(helpTitle, main ? "help.titleMainnet" : "help.title");
   setText(helpDesc, main ? "help.descMainnet" : "help.desc");
-  helpFaucet.hidden = main; // no faucet for real USDC
+  // No Circle faucet for real USDC. The in-card link and the header/footer links stay in sync.
+  helpFaucet.hidden = main;
+  navFaucet.hidden = main;
+  footerFaucet.hidden = main;
+  const arcExplorer = main ? "https://explorer.arc.io" : "https://explorer.testnet.arc.io";
+  navExplorer.href = arcExplorer;
+  footerExplorer.href = arcExplorer;
   setText(footerDisclaimer, main ? "footer.disclaimerMainnet" : "footer.disclaimer");
 }
 
@@ -669,7 +686,8 @@ function setBridgeButtonState() {
   const error = validateAmount(amountInput.value);
   const text = amountInput.value.trim();
   amountBox.classList.toggle("invalid", !!error && text !== "");
-  if (error && text !== "" && connectedAddress) {
+  // Show the translated reason as soon as the amount is invalid, even before a wallet connects.
+  if (error && text !== "") {
     setText(amountHelp, error);
     amountHelp.classList.add("error");
   } else {
@@ -732,7 +750,7 @@ function updateNetworkInfo() {
     accountChip.removeAttribute("title");
     accountChip.removeAttribute("data-i18n-title");
   }
-  viewAddress.href = `${from.explorer}/address/${connectedAddress}`;
+  viewAddress.href = addressUrl(from, connectedAddress);
 }
 
 function showConnected(address: string) {
@@ -1251,6 +1269,8 @@ applyThemeLabel();
 setChip(progressState, "chip.ready");
 setChip(logStatus, "chip.idle");
 setHint("hint.default");
+setText(fromBalanceEl, "from.connectHint");
+setText(toMetaEl, "to.sameAddress");
 resetSteps();
 renderRoute();
 document.documentElement.classList.remove("i18n-pending");
