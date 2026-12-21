@@ -116,6 +116,17 @@ p { text-wrap: pretty; }
   display: flex; align-items: center; gap: 24px;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+/* Brand mark animation */
+.rm-glow{animation:rm-breathe 3.2s ease-in-out infinite}
+.rm-flow{stroke-dasharray:9 91;stroke-dashoffset:9;animation:rm-run 2.8s cubic-bezier(.45,0,.55,1) infinite}
+.rm-flow2{animation-delay:1.4s}
+.rm-light{animation:rm-blink 2.8s ease-in-out infinite}.rm-light2{animation-delay:1.4s}
+.rm-water{animation:rm-drift 4s linear infinite}
+@keyframes rm-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes rm-run{0%{stroke-dashoffset:9}100%{stroke-dashoffset:-91}}
+@keyframes rm-blink{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rm-drift{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow,.rm-light,.rm-water{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
 .brand-mark { display: inline-flex; filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35)); }
 .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
 .brand-tag {

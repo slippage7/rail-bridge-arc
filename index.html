@@ -57,7 +57,31 @@
       <div class="topbar-inner">
         <a class="brand" href="/" aria-label="Rail home" data-i18n-aria-label="brand.home">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="32" height="32"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c7dff"/><stop offset="0.55" stop-color="#4f7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#bm)"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 41C14 17 50 17 50 41" stroke-width="5.6"/><path d="M14 41H50" stroke-width="3.4" opacity="0.5"/></g><circle cx="14" cy="41" r="6" fill="#fff"/><circle cx="50" cy="41" r="6" fill="#fff"/><circle cx="14" cy="41" r="2.3" fill="#4f7bff"/><circle cx="50" cy="41" r="2.3" fill="#4f7bff"/></svg>
+            <svg viewBox="0 0 64 64" width="34" height="34" class="rail-mark"><defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c7dff"/><stop offset="0.55" stop-color="#4f7bff"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="hs" cx="0.25" cy="0.12" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="hb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.7"/></filter>
+    </defs><rect width="64" height="64" rx="18" fill="url(#hg)"/><rect width="64" height="64" rx="18" fill="url(#hs)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#a5f3fc" filter="url(#hb)" class="rm-glow" opacity="0.9">
+      <path d="M10 41L22 18Q32 37 42 18L54 41" stroke-width="3.6"/><path d="M22 18V43M42 18V43" stroke-width="4"/><path d="M8 44.5H56" stroke-width="4"/>
+    </g>
+    <g stroke="#fff">
+      <path d="M27 25V42M32 27.5V42M37 25V42" stroke-width="1.7" opacity="0.75"/>
+      <path d="M10 41L22 18Q32 37 42 18L54 41" stroke-width="2.8"/>
+      <path d="M22 17V44M42 17V44" stroke-width="4"/>
+      <path d="M7 44.5H57" stroke-width="4.4"/>
+    </g>
+    <g class="rm-beam">
+      <path d="M10 41L22 18Q32 37 42 18L54 41" pathLength="100" stroke="#22d3ee" stroke-width="5.4" filter="url(#hb)" class="rm-flow"/>
+      <path d="M10 41L22 18Q32 37 42 18L54 41" pathLength="100" stroke="#ecfeff" stroke-width="3.4" class="rm-flow"/>
+      <path d="M7 44.5H57" pathLength="100" stroke="#22d3ee" stroke-width="6" filter="url(#hb)" class="rm-flow rm-flow2"/>
+      <path d="M7 44.5H57" pathLength="100" stroke="#ecfeff" stroke-width="3.6" class="rm-flow rm-flow2"/>
+    </g>
+  </g>
+  <circle cx="22" cy="16.2" r="2.7" fill="#22d3ee" class="rm-light"/><circle cx="42" cy="16.2" r="2.7" fill="#22d3ee" class="rm-light rm-light2"/>
+  <path d="M10 52H54" stroke="#fff" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5" class="rm-water"/></svg>
           </span>
           <span class="brand-name">Rail</span>
           <span class="brand-tag" data-i18n="brand.tag">Testnet</span>
