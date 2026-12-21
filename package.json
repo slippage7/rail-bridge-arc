@@ -1,7 +1,7 @@
 {
   "name": "rail-bridge-arc",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bridge USDC between EVM testnets with Circle CCTP and the Circle App Kit.",
   "license": "MIT",
   "repository": {
@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "proof": "node scripts/proof_bridge.js",
     "check:chains": "node scripts/check_chains.js",
-    "verify:ui": "node scripts/verify_ui.js"
+    "verify:ui": "node scripts/verify_ui.js",
+    "gen:chains:mainnet": "node scripts/gen_mainnet_chains.mjs"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "1.19.3",

@@ -4,6 +4,13 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+## [1.1.0]
+
+### Added
+- **Mainnet support.** A Testnet | Mainnet switch in the header (the choice is kept in the page address, `?network=mainnet`). Testnet stays the default. Mainnet lists the 25 chains that Circle's App Kit can bridge (Arc, Base, Ethereum, Arbitrum, Optimism and more) and keeps a separate remembered route.
+- Mainnet safeguards: a notice about real funds, and the bridge button stays disabled until you tick a confirmation, again for every transfer. The received amount is shown as "Up to ..." because Circle's fast transfer can take a small fee.
+- `src/chains.mainnet.json` and `npm run gen:chains:mainnet` to rebuild it from App Kit; `npm run check:chains` now checks both networks.
+
 ### Added
 - `PRIVACY.md`, `TERMS.md` and `RISK.md`, plus a more detailed `SECURITY.md`.
 - Footer links to the privacy policy, terms, risks, security policy, changelog and contact (e-mail), in English and Turkish.
@@ -12,6 +19,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 - Contact e-mail address (railbridge.arc@gmail.com).
 
 ### Changed
+- `TERMS.md`, `RISK.md`, `PRIVACY.md`, `SECURITY.md`, the README and the page title now describe both testnet and mainnet.
 - Bigger logo and a new "Rail Bridge" wordmark in the header, footer and README banner. The "Testnet" label is now a small tag under the name instead of a pill next to it.
 - On narrow phones the language switch is a single button and the wallet button shows only its icon, so the larger header fits.
 - The footer "Contact" link now opens an e-mail to the contact address.

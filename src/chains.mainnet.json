@@ -1,0 +1,507 @@
+[
+  {
+    "key": "Arc",
+    "name": "Arc",
+    "badge": "ARC",
+    "color": "#5B5CF6",
+    "logo": "/chains/arc.svg",
+    "chainId": 5042,
+    "nativeCurrency": {
+      "name": "USDC",
+      "symbol": "USDC",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.mainnet.arc.io/"
+    ],
+    "explorer": "https://explorer.arc.io",
+    "explorerTx": "https://explorer.arc.io/tx/{hash}",
+    "usdc": "0x3600000000000000000000000000000000000000",
+    "cctpDomain": 26
+  },
+  {
+    "key": "Base",
+    "name": "Base",
+    "badge": "B",
+    "color": "#0052FF",
+    "logo": "/chains/base.svg",
+    "chainId": 8453,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://mainnet.base.org",
+      "https://base.publicnode.com"
+    ],
+    "explorer": "https://basescan.org",
+    "explorerTx": "https://basescan.org/tx/{hash}",
+    "usdc": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "cctpDomain": 6
+  },
+  {
+    "key": "Ethereum",
+    "name": "Ethereum",
+    "badge": "ETH",
+    "color": "#627EEA",
+    "logo": "/chains/ethereum.svg",
+    "chainId": 1,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://ethereum-rpc.publicnode.com",
+      "https://ethereum.publicnode.com"
+    ],
+    "explorer": "https://etherscan.io",
+    "explorerTx": "https://etherscan.io/tx/{hash}",
+    "usdc": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "cctpDomain": 0
+  },
+  {
+    "key": "Arbitrum",
+    "name": "Arbitrum",
+    "badge": "ARB",
+    "color": "#28A0F0",
+    "logo": "/chains/arbitrum.svg",
+    "chainId": 42161,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://arb1.arbitrum.io/rpc"
+    ],
+    "explorer": "https://arbiscan.io",
+    "explorerTx": "https://arbiscan.io/tx/{hash}",
+    "usdc": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "cctpDomain": 3
+  },
+  {
+    "key": "Optimism",
+    "name": "Optimism",
+    "badge": "OP",
+    "color": "#FF0420",
+    "logo": "/chains/optimism.svg",
+    "chainId": 10,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://mainnet.optimism.io"
+    ],
+    "explorer": "https://optimistic.etherscan.io",
+    "explorerTx": "https://optimistic.etherscan.io/tx/{hash}",
+    "usdc": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+    "cctpDomain": 2
+  },
+  {
+    "key": "Avalanche",
+    "name": "Avalanche",
+    "badge": "AV",
+    "color": "#E84142",
+    "logo": "/chains/avalanche.svg",
+    "chainId": 43114,
+    "nativeCurrency": {
+      "name": "Avalanche",
+      "symbol": "AVAX",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://api.avax.network/ext/bc/C/rpc"
+    ],
+    "explorer": "https://subnets.avax.network",
+    "explorerTx": "https://subnets.avax.network/c-chain/tx/{hash}",
+    "usdc": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+    "cctpDomain": 1
+  },
+  {
+    "key": "Polygon",
+    "name": "Polygon",
+    "badge": "POL",
+    "color": "#8247E5",
+    "logo": "/chains/polygon.svg",
+    "chainId": 137,
+    "nativeCurrency": {
+      "name": "POL",
+      "symbol": "POL",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://polygon.publicnode.com",
+      "https://polygon.drpc.org"
+    ],
+    "explorer": "https://polygonscan.com",
+    "explorerTx": "https://polygonscan.com/tx/{hash}",
+    "usdc": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+    "cctpDomain": 7
+  },
+  {
+    "key": "Unichain",
+    "name": "Unichain",
+    "badge": "UNI",
+    "color": "#F50DB4",
+    "logo": "/chains/unichain.svg",
+    "chainId": 130,
+    "nativeCurrency": {
+      "name": "Uni",
+      "symbol": "UNI",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://mainnet.unichain.org"
+    ],
+    "explorer": "https://unichain.blockscout.com",
+    "explorerTx": "https://unichain.blockscout.com/tx/{hash}",
+    "usdc": "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+    "cctpDomain": 10
+  },
+  {
+    "key": "Linea",
+    "name": "Linea",
+    "badge": "LN",
+    "color": "#121212",
+    "logo": "/chains/linea.svg",
+    "chainId": 59144,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.linea.build"
+    ],
+    "explorer": "https://lineascan.build",
+    "explorerTx": "https://lineascan.build/tx/{hash}",
+    "usdc": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+    "cctpDomain": 11
+  },
+  {
+    "key": "World_Chain",
+    "name": "World Chain",
+    "badge": "WLD",
+    "color": "#1C1C1E",
+    "logo": "/chains/worldchain.svg",
+    "chainId": 480,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://worldchain-mainnet.g.alchemy.com/public"
+    ],
+    "explorer": "https://worldscan.org",
+    "explorerTx": "https://worldscan.org/tx/{hash}",
+    "usdc": "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1",
+    "cctpDomain": 14
+  },
+  {
+    "key": "Sonic",
+    "name": "Sonic",
+    "badge": "S",
+    "color": "#F97316",
+    "logo": "/chains/sonic.svg",
+    "chainId": 146,
+    "nativeCurrency": {
+      "name": "Sonic",
+      "symbol": "S",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.soniclabs.com"
+    ],
+    "explorer": "https://sonicscan.org",
+    "explorerTx": "https://sonicscan.org/tx/{hash}",
+    "usdc": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+    "cctpDomain": 13
+  },
+  {
+    "key": "Sei",
+    "name": "Sei",
+    "badge": "SEI",
+    "color": "#9E1F19",
+    "logo": "/chains/sei.svg",
+    "chainId": 1329,
+    "nativeCurrency": {
+      "name": "Sei",
+      "symbol": "SEI",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://evm-rpc.sei-apis.com"
+    ],
+    "explorer": "https://seiscan.io",
+    "explorerTx": "https://seiscan.io/tx/{hash}",
+    "usdc": "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392",
+    "cctpDomain": 16
+  },
+  {
+    "key": "Ink",
+    "name": "Ink",
+    "badge": "INK",
+    "color": "#7132F5",
+    "logo": "/chains/ink.svg",
+    "chainId": 57073,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc-gel.inkonchain.com",
+      "https://rpc-qnd.inkonchain.com"
+    ],
+    "explorer": "https://explorer.inkonchain.com",
+    "explorerTx": "https://explorer.inkonchain.com/tx/{hash}",
+    "usdc": "0x2D270e6886d130D724215A266106e6832161EAEd",
+    "cctpDomain": 21
+  },
+  {
+    "key": "HyperEVM",
+    "name": "HyperEVM",
+    "badge": "HL",
+    "color": "#0F9F86",
+    "logo": "/chains/hyperevm.svg",
+    "chainId": 999,
+    "nativeCurrency": {
+      "name": "Hype",
+      "symbol": "HYPE",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.hyperliquid.xyz/evm"
+    ],
+    "explorer": "https://hyperevmscan.io",
+    "explorerTx": "https://hyperevmscan.io/tx/{hash}",
+    "usdc": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+    "cctpDomain": 19
+  },
+  {
+    "key": "Monad",
+    "name": "Monad",
+    "badge": "MON",
+    "color": "#836EF9",
+    "logo": "/chains/monad.svg",
+    "chainId": 143,
+    "nativeCurrency": {
+      "name": "Monad",
+      "symbol": "MON",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.monad.xyz"
+    ],
+    "explorer": "https://monadscan.com",
+    "explorerTx": "https://monadscan.com/tx/{hash}",
+    "usdc": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+    "cctpDomain": 15
+  },
+  {
+    "key": "Plume",
+    "name": "Plume",
+    "badge": "PL",
+    "color": "#E5482D",
+    "logo": "/chains/plume.svg",
+    "chainId": 98866,
+    "nativeCurrency": {
+      "name": "Plume",
+      "symbol": "PLUME",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.plume.org"
+    ],
+    "explorer": "https://explorer.plume.org",
+    "explorerTx": "https://explorer.plume.org/tx/{hash}",
+    "usdc": "0x222365EF19F7947e5484218551B56bb3965Aa7aF",
+    "cctpDomain": 22
+  },
+  {
+    "key": "Plasma",
+    "name": "Plasma",
+    "badge": "XPL",
+    "color": "#14915F",
+    "logo": "/chains/plasma.svg",
+    "chainId": 9745,
+    "nativeCurrency": {
+      "name": "Plasma",
+      "symbol": "XPL",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.plasma.to"
+    ],
+    "explorer": "https://plasmascan.to",
+    "explorerTx": "https://plasmascan.to/tx/{hash}",
+    "usdc": "0x2d661C89D812261039AF9764eceaAee884f5F67F",
+    "cctpDomain": 33
+  },
+  {
+    "key": "Codex",
+    "name": "Codex Mainnet",
+    "badge": "CDX",
+    "color": "#0EA5A4",
+    "logo": "/chains/codex.svg",
+    "chainId": 81224,
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.codex.xyz"
+    ],
+    "explorer": "https://explorer.codex.xyz",
+    "explorerTx": "https://explorer.codex.xyz/tx/{hash}",
+    "usdc": "0xd996633a415985DBd7D6D12f4A4343E31f5037cf",
+    "cctpDomain": 12
+  },
+  {
+    "key": "Cronos",
+    "name": "Cronos",
+    "badge": "CRO",
+    "color": "#0B3D91",
+    "logo": "/chains/cronos.svg",
+    "chainId": 25,
+    "nativeCurrency": {
+      "name": "Cronos",
+      "symbol": "CRO",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://evm.cronos.org"
+    ],
+    "explorer": "https://cronoscan.com",
+    "explorerTx": "https://cronoscan.com/tx/{hash}",
+    "usdc": "0x3D7F2C478aAfdB65542BCB44bCeeC05849999d2D",
+    "cctpDomain": 32
+  },
+  {
+    "key": "Edge",
+    "name": "Edge",
+    "badge": "EDG",
+    "color": "#2563EB",
+    "logo": "/chains/edge.webp",
+    "chainId": 3343,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://edge-mainnet.g.alchemy.com/public"
+    ],
+    "explorer": "https://pro.edgex.exchange",
+    "explorerTx": "https://pro.edgex.exchange/en-US/explorer/tx/{hash}",
+    "usdc": "0x98d2919b9A214E6Fa5384AC81E6864bA686Ad74c",
+    "cctpDomain": 28
+  },
+  {
+    "key": "Injective",
+    "name": "Injective",
+    "badge": "INJ",
+    "color": "#0082FA",
+    "logo": "/chains/injective.svg",
+    "chainId": 1776,
+    "nativeCurrency": {
+      "name": "Injective",
+      "symbol": "INJ",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://sentry.evm-rpc.injective.network"
+    ],
+    "explorer": "https://injscan.com",
+    "explorerTx": "https://injscan.com/transaction/{hash}",
+    "usdc": "0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+    "cctpDomain": 29
+  },
+  {
+    "key": "Morph",
+    "name": "Morph",
+    "badge": "MPH",
+    "color": "#14A800",
+    "logo": "/chains/morph.webp",
+    "chainId": 2818,
+    "nativeCurrency": {
+      "name": "Ether",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.morphl2.io"
+    ],
+    "explorer": "https://explorer.morph.network",
+    "explorerTx": "https://explorer.morph.network/tx/{hash}",
+    "usdc": "0xCfb1186F4e93D60E60a8bDd997427D1F33bc372B",
+    "cctpDomain": 30
+  },
+  {
+    "key": "Pharos",
+    "name": "Pharos",
+    "badge": "PHR",
+    "color": "#4F46E5",
+    "logo": "/chains/pharos.webp",
+    "chainId": 1672,
+    "nativeCurrency": {
+      "name": "Pharos",
+      "symbol": "PHAROS",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://rpc.pharos.xyz"
+    ],
+    "explorer": "https://pharos.socialscan.io",
+    "explorerTx": "https://pharos.socialscan.io/tx/{hash}",
+    "usdc": "0xC879C018dB60520F4355C26eD1a6D572cdAC1815",
+    "cctpDomain": 31
+  },
+  {
+    "key": "XDC",
+    "name": "XDC",
+    "badge": "XDC",
+    "color": "#244B81",
+    "logo": "/chains/xdc.svg",
+    "chainId": 50,
+    "nativeCurrency": {
+      "name": "XDC",
+      "symbol": "XDC",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://erpc.xdcrpc.com",
+      "https://erpc.xinfin.network"
+    ],
+    "explorer": "https://xdcscan.io",
+    "explorerTx": "https://xdcscan.io/tx/{hash}",
+    "usdc": "0xfA2958CB79b0491CC627c1557F441eF849Ca8eb1",
+    "cctpDomain": 18
+  },
+  {
+    "key": "X_Layer",
+    "name": "X Layer",
+    "badge": "XL",
+    "color": "#111111",
+    "logo": "/chains/xlayer.svg",
+    "chainId": 196,
+    "nativeCurrency": {
+      "name": "OKB",
+      "symbol": "OKB",
+      "decimals": 18
+    },
+    "rpcUrls": [
+      "https://xlayerrpc.okx.com"
+    ],
+    "explorer": "https://www.oklink.com",
+    "explorerTx": "https://www.oklink.com/xlayer/tx/{hash}",
+    "usdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+    "cctpDomain": 37
+  }
+]

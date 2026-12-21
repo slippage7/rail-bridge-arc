@@ -6,7 +6,8 @@
 // Checks: no console errors, both chain pickers list every chain, swap works,
 // invalid amounts are blocked, the wallet is asked to switch/add the right chain,
 // a rejected wallet request is not retried, English and Turkish both render fully
-// translated, and every chain logo loads. Saves desktop and mobile screenshots.
+// translated, every chain logo loads, and the Testnet | Mainnet switch (mainnet notice and
+// confirmation gate, 25 mainnet chains, deep link, reset on switching back). Saves desktop and mobile screenshots.
 import { mkdirSync, readFileSync } from "node:fs";
 import puppeteer from "puppeteer";
 
@@ -15,6 +16,7 @@ const OUT = process.argv[3] || "screenshots";
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 mkdirSync(OUT, { recursive: true });
 const chains = JSON.parse(readFileSync(new URL("../src/chains.json", import.meta.url), "utf8"));
+const mainnetChains = JSON.parse(readFileSync(new URL("../src/chains.mainnet.json", import.meta.url), "utf8"));
 const hex = (id) => "0x" + id.toString(16);
 const dict = {
   en: JSON.parse(readFileSync(new URL("../src/locales/en.json", import.meta.url), "utf8")),
@@ -431,6 +433,60 @@ await m.click("#theme-toggle");
 await sleep(600);
 await m.screenshot({ path: `${OUT}/mobile-light.png` });
 await fullShot(m, `${OUT}/mobile-light-full.png`);
+
+
+// ---- Mainnet ---------------------------------------------------------------
+{
+  const mp = await newPage({ width: 1280, height: 900, deviceScaleFactor: 1 }, "dark");
+  const text = (sel) => mp.$eval(sel, (e) => e.textContent.trim());
+  const pressed = (net) => mp.$eval(`#net-switch [data-network=${net}]`, (e) => e.getAttribute("aria-pressed") === "true");
+  check(await pressed("testnet"), "network switch starts on Testnet");
+  check(await mp.$eval("#mainnet-notice", (e) => e.hidden), "no mainnet notice on testnet");
+  await mp.click("#net-switch [data-network=mainnet]");
+  await sleep(400);
+  check(mp.url().includes("network=mainnet"), "Mainnet is kept in the page address (?network=mainnet)");
+  check((await text("#brand-tag")).toLowerCase() === "mainnet", "header tag says Mainnet");
+  check(await mp.$eval("#mainnet-notice", (e) => !e.hidden) && await mp.$eval("#fee-note", (e) => !e.hidden), "mainnet notice and fee note are shown");
+  check(await mp.$eval("#help-faucet", (e) => e.hidden), "faucet card is hidden on mainnet");
+  const route = `${await text("#from-select")} | ${await text("#to-select")}`;
+  check(!/Sepolia|Testnet|Fuji|Amoy/.test(route) && route.includes("8453") && route.includes("5042"), `mainnet route is Base -> Arc: ${route.replace(/\s+/g, " ")}`);
+  await mp.click("#from-select");
+  await sleep(400);
+  const rows = await mp.$$eval("#chain-list .chain-option", (e) => e.length);
+  check(rows === mainnetChains.length, `picker lists all ${mainnetChains.length} mainnet chains (${rows})`);
+  const names = await mp.$$eval("#chain-list .chain-name", (e) => e.map((x) => x.textContent));
+  check(!names.some((n) => /Sepolia|Testnet|Fuji|Amoy|Apothem/.test(n)), "no testnet names in the mainnet picker");
+  await mp.keyboard.press("Escape");
+  await sleep(300);
+  if (await mp.$eval("#connect-btn", (e) => !e.hidden)) await mp.click("#connect-btn");
+  await sleep(2500);
+  const gated = await mp.$eval("#bridge-btn", (e) => ({ disabled: e.disabled, label: e.textContent.trim() }));
+  check(gated.disabled && gated.label === dict.en["button.ackNeeded"], `mainnet bridge button is blocked until the notice is confirmed: "${gated.label}"`);
+  await mp.click("#mainnet-ack");
+  await sleep(300);
+  const opened = await mp.$eval("#bridge-btn", (e) => ({ disabled: e.disabled, label: e.textContent.trim() }));
+  check(!opened.disabled && /^Bridge .* USDC to Arc$/.test(opened.label), `confirming the notice enables the button: "${opened.label}"`);
+  check((await text("#sum-receive")).startsWith("Up to "), `mainnet summary says "Up to": "${await text("#sum-receive")}"`);
+  await mp.screenshot({ path: `${OUT}/mainnet-desktop.png` });
+  await mp.click("#net-switch [data-network=testnet]");
+  await sleep(400);
+  check(!mp.url().includes("network="), "switching back removes ?network from the address");
+  check(await mp.$eval("#mainnet-notice", (e) => e.hidden) && !(await mp.$eval("#mainnet-ack", (e) => e.checked)), "testnet hides the notice and clears the confirmation");
+  await mp.goto(`${URL_.replace(/\/$/, "")}/?network=mainnet`, { waitUntil: "networkidle2" }).catch(() => {});
+  await sleep(600);
+  check((await text("#brand-tag")).toLowerCase() === "mainnet", "deep link ?network=mainnet opens on Mainnet");
+  await mp.click("#lang-switch [data-lang=tr]");
+  await sleep(400);
+  const trText = await mp.evaluate(() => document.body.innerText);
+  check(!/\{\w+\}|mainnet\.|notice\./.test(trText) && /gerçek/i.test(trText) && !/real funds/i.test(trText), "Turkish mainnet screen is fully translated");
+  await mp.close();
+  const mm = await newPage({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, "dark");
+  await mm.goto(`${URL_.replace(/\/$/, "")}/?network=mainnet`, { waitUntil: "networkidle2" }).catch(() => {});
+  await sleep(600);
+  check(!(await mm.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), "mainnet at 390px: no horizontal scroll");
+  await mm.screenshot({ path: `${OUT}/mainnet-mobile.png` });
+  await mm.close();
+}
 
 // Network errors from public RPCs are not app errors; list them separately.
 const appErrors = consoleErrors.filter((e) => !/Failed to load resource|net::ERR_/.test(e));
