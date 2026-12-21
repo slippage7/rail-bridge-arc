@@ -19,6 +19,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 - Contact e-mail address (railbridge.arc@gmail.com).
 
 ### Changed
+- Clicking the logo no longer drops you back to testnet; the network only changes with the Testnet | Mainnet switch.
 - `TERMS.md`, `RISK.md`, `PRIVACY.md`, `SECURITY.md`, the README and the page title now describe both testnet and mainnet.
 - Bigger logo and a new "Rail Bridge" wordmark in the header, footer and README banner. The "Testnet" label is now a small tag under the name instead of a pill next to it.
 - On narrow phones the language switch is a single button and the wallet button shows only its icon, so the larger header fits.
