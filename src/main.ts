@@ -1169,6 +1169,12 @@ maxBtn.addEventListener("click", () => {
   setBridgeButtonState();
 });
 swapBtn.addEventListener("click", swapRoute);
+// The logo keeps the current network instead of reloading "/" (which is testnet).
+document.querySelector<HTMLAnchorElement>("a.brand")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 netSwitch.addEventListener("click", (e) => {
   const button = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-network]");
   if (button) switchNetwork(button.dataset.network as Network);
