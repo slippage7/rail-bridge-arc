@@ -2,7 +2,7 @@
   <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.svg" alt="Rail: move USDC between testnets, natively" width="100%" /></a>
 </p>
 
-# Rail
+# Rail Bridge
 
 <p align="center">
   <a href="https://www.railbridge.online"><img alt="Live on testnets" src="https://img.shields.io/badge/app-railbridge.online-3D5AF1?style=flat-square" /></a>
@@ -15,7 +15,7 @@
 
 **Move USDC between testnets, natively.**
 
-Rail is a small, open-source web app for moving **USDC between EVM testnets** with Circle's
+Rail Bridge (Rail for short) is a small, open-source web app for moving **USDC between EVM testnets** with Circle's
 Cross-Chain Transfer Protocol (CCTP). USDC is burned on the chain you send from and Circle mints
 the same amount on the chain you send to: no wrapped tokens and no liquidity pools.
 

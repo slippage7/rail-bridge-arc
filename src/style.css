@@ -115,7 +115,7 @@ p { text-wrap: pretty; }
   max-width: 1160px; margin: 0 auto; padding: 14px 24px;
   display: flex; align-items: center; gap: 24px;
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
 /* Brand mark animation */
 .rm-glow{animation:rm-breathe 3.2s ease-in-out infinite}
 .rm-flow{stroke-dasharray:9 91;stroke-dashoffset:9;animation:rm-run 2.8s cubic-bezier(.45,0,.55,1) infinite}
@@ -128,12 +128,18 @@ p { text-wrap: pretty; }
 @keyframes rm-drift{to{stroke-dashoffset:-10}}
 @media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow,.rm-light,.rm-water{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
 .brand-mark { display: inline-flex; filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35)); }
-.brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
-.brand-tag {
-  font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-  color: var(--text-2); background: var(--surface-3); border: 1px solid var(--border);
+.brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
+.brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+.brand-bridge {
+  font-weight: 500; letter-spacing: -0.02em;
+  background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.topnav { display: flex; gap: 4px; margin-left: 8px; }
+.brand-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1;
+  color: var(--text-3);
+}
+.brand-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px color-mix(in srgb, var(--warn) 70%, transparent); }.topnav { display: flex; gap: 4px; margin-left: 8px; }
 .topnav a {
   text-decoration: none; color: var(--text-2); font-size: 15px; font-weight: 500;
   padding: 8px 12px; border-radius: 10px; transition: background 0.2s var(--ease), color 0.2s var(--ease);
@@ -562,7 +568,9 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
 @media (max-width: 720px) {
   .topnav { display: none; }
   .topbar-inner { padding: 12px 16px; gap: 12px; }
-  .brand-tag { display: none; }
+  .rail-mark { width: 42px; height: 42px; }
+  .brand-name { font-size: 21px; }
+  .brand { gap: 10px; }
   .page { padding: 28px 16px 48px; }
   .hero { margin-bottom: 24px; }
   .hero p { font-size: 16.5px; }
@@ -578,15 +586,45 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
   .topbar-inner { gap: 8px; }
   .topbar-actions { gap: 6px; }
   .brand { gap: 8px; }
+  .rail-mark { width: 38px; height: 38px; }
+  .brand-name { font-size: 19px; }
+  .brand-tag { letter-spacing: 0.14em; }
   .lang-switch button { min-width: 30px; padding: 0 6px; }
   .account-chip { padding: 0 10px; gap: 6px; font-size: 14px; }
   .account-chip svg { display: none; }
   .chain-sub { font-size: 13px; }
 }
 @media (max-width: 400px) {
-  .btn-connect { padding: 0 12px; }
-  .btn-connect svg { display: none; }
   .summary > div { flex-direction: column; gap: 2px; }
   .summary dd { text-align: left; justify-content: flex-start; }
   .amount-box input { font-size: 26px; }
+}
+
+/* Narrow phones: keep the bigger logo lockup and fit the header (wallet button shows only its icon). */
+@media (max-width: 480px) {
+  .rail-mark { width: 38px; height: 38px; }
+  .brand { gap: 9px; }
+  .brand-name { font-size: 18px; }
+  .brand-tag { font-size: 9px; letter-spacing: 0.16em; gap: 5px; }
+  .brand-tag::before { width: 5px; height: 5px; }
+  .brand-text { gap: 4px; }
+  /* One button that switches to the other language, instead of a two-button toggle. */
+  .lang-switch button { min-width: 34px; padding: 0 7px; }
+  .lang-switch button[aria-pressed="true"] { display: none; }
+  .btn-connect { width: 44px; padding: 0; justify-content: center; }
+  .account-chip .account-dot { display: none; }
+  .account-chip { padding: 0 12px; }
+  .btn-connect svg { display: block; }
+  .connect-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .rail-mark { width: 34px; height: 34px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 16px; }
+  .brand-tag { letter-spacing: 0.1em; }
+  .topbar-inner { padding-left: 12px; padding-right: 12px; gap: 6px; }
+  .topbar-actions { gap: 4px; }
+  .topbar-actions .icon-btn { width: 36px; }
+  .lang-switch button { min-width: 30px; padding: 0 5px; }
+  .account-chip { padding: 0 10px; font-size: 13px; }
 }
