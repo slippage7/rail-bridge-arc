@@ -1,7 +1,7 @@
 {
   "meta.title": "Rail · Arc Testnet ve {others} test ağı daha için USDC köprüsü",
   "meta.description": "Rail, Circle CCTP ile Arc Testnet, Base Sepolia, Ethereum Sepolia ve {more} test ağı daha arasında yerel USDC taşır. Sarmalanmış token yok.",
-  "brand.home": "Rail ana sayfa",
+  "brand.home": "Rail Bridge ana sayfa",
   "brand.tag": "Test ağı",
   "nav.label": "Faydalı bağlantılar",
   "nav.faucet": "Faucet",

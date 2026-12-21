@@ -1,7 +1,7 @@
 {
   "meta.title": "Rail · USDC bridge for Arc Testnet and {others} other testnets",
   "meta.description": "Rail moves native USDC between Arc Testnet, Base Sepolia, Ethereum Sepolia and {more} more testnets with Circle CCTP. No wrapped tokens.",
-  "brand.home": "Rail home",
+  "brand.home": "Rail Bridge home",
   "brand.tag": "Testnet",
   "nav.label": "Useful links",
   "nav.faucet": "Faucet",

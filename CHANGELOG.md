@@ -12,6 +12,8 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 - Contact e-mail address (railbridge.arc@gmail.com).
 
 ### Changed
+- Bigger logo and a new "Rail Bridge" wordmark in the header, footer and README banner. The "Testnet" label is now a small tag under the name instead of a pill next to it.
+- On narrow phones the language switch is a single button and the wallet button shows only its icon, so the larger header fits.
 - The footer "Contact" link now opens an e-mail to the contact address.
 - The "Source code" link and the package name now use the repository's current name, `rail-bridge-arc` (they still said `arc-base-bridge`).
 
