@@ -628,3 +628,40 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
   .lang-switch button { min-width: 30px; padding: 0 5px; }
   .account-chip { padding: 0 10px; font-size: 13px; }
 }
+
+/* Network switch (Testnet | Mainnet) and the mainnet safety notice ------------------ */
+.net-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px;
+  background: var(--surface-3); border: 1px solid var(--border); flex-shrink: 0;
+}
+.net-switch button {
+  height: 30px; padding: 0 12px; border: 0; border-radius: 9px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--text-3); background: transparent;
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.net-switch button:hover { color: var(--text); }
+.net-switch button[aria-pressed="true"] { color: var(--text); background: var(--surface-solid); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 0 0 1px var(--border-strong); }
+.net-switch button[data-network="mainnet"][aria-pressed="true"] { color: var(--warn-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 0 0 1px color-mix(in srgb, var(--warn) 55%, transparent); }
+.net-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.mainnet-notice {
+  margin: 0 0 18px; padding: 14px 16px; border-radius: 14px;
+  background: color-mix(in srgb, var(--warn) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+}
+.mainnet-notice[hidden] { display: none; }
+.mainnet-notice strong { display: block; font-size: 14px; color: var(--warn-text); margin-bottom: 4px; }
+.mainnet-notice p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+.mainnet-notice .ack { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text); }
+.mainnet-notice .ack input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.fee-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-3); }
+.fee-note[hidden] { display: none; }
+body[data-network="mainnet"] .bridge-card { border-color: color-mix(in srgb, var(--warn) 40%, var(--border)); }
+body[data-network="mainnet"] .brand-tag::before { background: var(--success); box-shadow: 0 0 8px color-mix(in srgb, var(--success) 70%, transparent); }
+body[data-network="mainnet"] .brand-tag { color: var(--success-text); }
+
+@media (max-width: 480px) {
+  .bridge-card .card-head { flex-wrap: wrap; gap: 12px; }
+  .net-switch button { padding: 0 10px; }
+}
+.help-item[hidden] { display: none; }

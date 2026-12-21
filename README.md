@@ -1,21 +1,21 @@
 <p align="center">
-  <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.svg" alt="Rail: move USDC between testnets, natively" width="100%" /></a>
+  <a href="https://www.railbridge.online"><img src="./.github/assets/rail-banner.svg" alt="Rail Bridge: move USDC natively between chains" width="100%" /></a>
 </p>
 
 # Rail Bridge
 
 <p align="center">
-  <a href="https://www.railbridge.online"><img alt="Live on testnets" src="https://img.shields.io/badge/app-railbridge.online-3D5AF1?style=flat-square" /></a>
-  <img alt="Testnet only" src="https://img.shields.io/badge/network-testnet_only-F59E0B?style=flat-square" />
-  <img alt="25 testnets" src="https://img.shields.io/badge/testnets-25-22C55E?style=flat-square" />
-  <a href="./CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-3D5AF1?style=flat-square" /></a>
+  <a href="https://www.railbridge.online"><img alt="Live app" src="https://img.shields.io/badge/app-railbridge.online-3D5AF1?style=flat-square" /></a>
+  <img alt="Testnet and mainnet" src="https://img.shields.io/badge/network-testnet_%2B_mainnet-F59E0B?style=flat-square" />
+  <img alt="25 chains" src="https://img.shields.io/badge/chains-25-22C55E?style=flat-square" />
+  <a href="./CHANGELOG.md"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3D5AF1?style=flat-square" /></a>
   <a href="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8A92B4?style=flat-square" /></a>
 </p>
 
-**Move USDC between testnets, natively.**
+**Move USDC between chains, natively. Testnet by default, mainnet on request.**
 
-Rail Bridge (Rail for short) is a small, open-source web app for moving **USDC between EVM testnets** with Circle's
+Rail Bridge (Rail for short) is a small, open-source web app for moving **USDC between EVM chains** with Circle's
 Cross-Chain Transfer Protocol (CCTP). USDC is burned on the chain you send from and Circle mints
 the same amount on the chain you send to: no wrapped tokens and no liquidity pools.
 
@@ -30,12 +30,12 @@ It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the off
 
 - **Native USDC.** Circle burns USDC on the source chain and mints it on the destination chain. Nothing is wrapped, locked or pooled.
 - **Self-custody.** Rail never asks for a private key. Your wallet signs every transaction, and Rail charges no fee.
-- **One interface, 25 testnets.** Including Arc Testnet, where gas is paid in USDC.
+- **One interface, 25 chains, two networks.** Testnet is the default; switch to mainnet in the header. Includes Arc, where gas is paid in USDC.
 - **Open and private.** MIT-licensed, no backend, no trackers, no cookies. See the [Privacy Policy](./PRIVACY.md).
 
 ## Features
 
-- **25 testnets.** Every EVM testnet that the installed App Kit can bridge with a browser wallet (list below). Send from any of them to any other one.
+- **25 testnets and 25 mainnet chains.** Every EVM chain that the installed App Kit can bridge with a browser wallet (list below). Send from any of them to any other one.
 - **Chain picker** with search (by name, chain ID or gas token), real chain logos and a one-click swap button. Logos are self-hosted in `public/chains/` (testnets use their parent network's logo, see `SOURCES.md`); if one ever fails to load, a monogram in the chain's color is shown instead.
 - **English and Turkish:** an EN | TR toggle in the header. The choice is remembered; the first visit follows the browser language. Strings live in `src/locales/en.json` and `src/locales/tr.json` (same keys), handled by the small `src/i18n.ts`.
 - **Wallet in the header.** Connect from the top-right button. Once connected, a short address chip lets you copy the address, open it in the explorer, or disconnect.
@@ -55,7 +55,11 @@ It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the off
 
 A transfer usually takes about 1–3 minutes. From Ethereum Sepolia it can take up to about 20 minutes while Circle waits for block confirmations.
 
-## Supported testnets
+## Supported networks
+
+Use the **Testnet | Mainnet** switch in the header, or open [`?network=mainnet`](https://www.railbridge.online/?network=mainnet). On mainnet Rail shows a notice about real funds and keeps the bridge button disabled until you confirm it, for every transfer. Mainnet has not been audited: start with a small amount.
+
+### Testnets
 
 | Chain | Chain ID | Gas token | App Kit key |
 |---|---|---|---|
@@ -86,12 +90,43 @@ A transfer usually takes about 1–3 minutes. From Ethereum Sepolia it can take 
 | X Layer Testnet | `1952` | OKB | `X_Layer_Testnet` |
 
 The list comes from App Kit itself (`getSupportedChains("bridge", { chainType: "evm", isTestnet: true })`)
-and is stored in [`src/chains.json`](src/chains.json). Two overrides are used:
+and is stored in [`src/chains.json`](src/chains.json) (mainnet: [`src/chains.mainnet.json`](src/chains.mainnet.json), rebuilt with `npm run gen:chains:mainnet`). Two overrides are used:
 
 - **Arc Testnet** uses the RPC `https://rpc.testnet.arc.io` (fallbacks: thirdweb and dRPC) and the explorer `https://explorer.testnet.arc.io`.
 - **Monad Testnet** uses the dRPC and thirdweb public RPCs, because the default RPC did not answer during testing.
 
-`npm run check:chains` checks the file against the installed SDK. It confirms every RPC returns the right `eth_chainId` and every USDC contract reports 6 decimals.
+`npm run check:chains` checks both files against the installed SDK. It confirms every RPC returns the right `eth_chainId` and every USDC contract reports 6 decimals.
+
+
+### Mainnet
+
+| Chain | Chain ID | Gas token | App Kit key |
+|---|---|---|---|
+| Arc | `5042` | USDC | `Arc` |
+| Base | `8453` | ETH | `Base` |
+| Ethereum | `1` | ETH | `Ethereum` |
+| Arbitrum | `42161` | ETH | `Arbitrum` |
+| Optimism | `10` | ETH | `Optimism` |
+| Avalanche | `43114` | AVAX | `Avalanche` |
+| Polygon | `137` | POL | `Polygon` |
+| Unichain | `130` | UNI | `Unichain` |
+| Linea | `59144` | ETH | `Linea` |
+| World Chain | `480` | ETH | `World_Chain` |
+| Sonic | `146` | S | `Sonic` |
+| Sei | `1329` | SEI | `Sei` |
+| Ink | `57073` | ETH | `Ink` |
+| HyperEVM | `999` | HYPE | `HyperEVM` |
+| Monad | `143` | MON | `Monad` |
+| Plume | `98866` | PLUME | `Plume` |
+| Plasma | `9745` | XPL | `Plasma` |
+| Codex Mainnet | `81224` | ETH | `Codex` |
+| Cronos | `25` | CRO | `Cronos` |
+| Edge | `3343` | ETH | `Edge` |
+| Injective | `1776` | INJ | `Injective` |
+| Morph | `2818` | ETH | `Morph` |
+| Pharos | `1672` | PHAROS | `Pharos` |
+| XDC | `50` | XDC | `XDC` |
+| X Layer | `196` | OKB | `X_Layer` |
 
 ## Getting started
 
@@ -110,7 +145,8 @@ Then open the `localhost` link that is printed.
 - `npm run build`: build the site into `dist/`.
 - `npm run preview`: serve the built site.
 - `npm run typecheck`: check the TypeScript code.
-- `npm run check:chains`: compare `src/chains.json` with App Kit and test every RPC and USDC contract.
+- `npm run gen:chains:mainnet`: rebuild `src/chains.mainnet.json` from App Kit.
+- `npm run check:chains`: compare `src/chains.json` and `src/chains.mainnet.json` with App Kit and test every RPC and USDC contract.
 - `npm run proof`: ask App Kit for bridge fee estimates on several routes. It only reads data, so no funds are needed.
   - Pick routes yourself: `npm run proof -- Base_Sepolia:Arc_Testnet Arc_Testnet:Polygon_Amoy_Testnet`
   - Every route from one chain: `npm run proof -- --all-from Arc_Testnet`
@@ -136,7 +172,7 @@ npm install
 npm run dev          # local dev server
 npm run typecheck    # TypeScript check
 npm run build        # production build into dist/
-npm run check:chains # compare chains.json with Circle App Kit and the live RPCs
+npm run check:chains # compare both chain lists with Circle App Kit and the live RPCs
 ```
 
 Node 20.19+ or 22.12+ is required (`.nvmrc` pins 22). CI runs the typecheck and the build on every push and pull request.
@@ -151,13 +187,13 @@ RailReceipts records bridge receipts on-chain (source chain, destination chain, 
 
 ## Disclaimer
 
-Testnet only. Tokens on these networks have no real value. Never send mainnet funds to a testnet address.
+Testnet is the default: its tokens have no real value, and you should never send mainnet funds to a testnet address. **Mainnet moves real USDC** and transfers cannot be undone. Rail is not audited and charges no fee, but Circle's fast transfer can take a small fee. Not financial advice. Not affiliated with Circle.
 
 ## Policies
 
 - [Privacy Policy](./PRIVACY.md): what the app stores and which services it talks to.
 - [Terms of Use](./TERMS.md): what Rail is, and what it is not.
-- [Risks](./RISK.md): delays, interrupted transfers, testnet changes and the experimental contract.
+- [Risks](./RISK.md): mainnet funds, delays, interrupted transfers, network changes and the experimental contract.
 - [Security](./SECURITY.md): how Rail is built and how to report a vulnerability privately.
 
 ## Contact

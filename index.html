@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title id="meta-title">Rail · USDC bridge for Arc Testnet and 24 other testnets</title>
+    <title id="meta-title">Rail Bridge · Move USDC natively between Arc and 24 other chains</title>
     <meta
       name="description"
       id="meta-description"
-      content="Rail moves native USDC between Arc Testnet, Base Sepolia, Ethereum Sepolia and 22 more testnets with Circle CCTP. No wrapped tokens."
+      content="Rail moves native USDC between Arc, Base, Ethereum and 22 more chains with Circle CCTP. Testnet and mainnet. No wrapped tokens."
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070b14" />
@@ -16,13 +16,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rail" />
     <meta property="og:url" content="https://www.railbridge.online/" />
-    <meta property="og:title" content="Rail · Move USDC between testnets, natively" />
-    <meta property="og:description" content="Rail moves native USDC between Arc Testnet, Base Sepolia, Ethereum Sepolia and 22 more testnets with Circle CCTP. No wrapped tokens." />
+    <meta property="og:title" content="Rail Bridge · Move USDC natively" />
+    <meta property="og:description" content="Rail moves native USDC between Arc, Base, Ethereum and 22 more chains with Circle CCTP. Testnet and mainnet. No wrapped tokens." />
     <meta property="og:image" content="https://www.railbridge.online/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rail · Move USDC between testnets, natively" />
+    <meta name="twitter:title" content="Rail Bridge · Move USDC natively" />
     <meta name="twitter:image" content="https://www.railbridge.online/og.png" />
     <script>
       // Apply the saved (or system) theme and language before the first paint to avoid a flash.
@@ -85,7 +85,7 @@
           </span>
           <span class="brand-text">
             <span class="brand-name">Rail<span class="brand-bridge"> Bridge</span></span>
-            <span class="brand-tag" data-i18n="brand.tag">Testnet</span>
+            <span class="brand-tag" id="brand-tag" data-i18n="brand.tag">Testnet</span>
           </span>
         </a>
 
@@ -134,7 +134,7 @@
     <main class="page">
       <section class="hero">
         <span class="hero-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="hero-pill">Powered by Circle CCTP · 25 testnets</span></span>
-        <h1><span data-i18n="hero.titlePre">Move USDC between testnets, </span><span class="grad" data-i18n="hero.titleEm">natively</span><span data-i18n="hero.titlePost">.</span></h1>
+        <h1><span id="hero-title-pre" data-i18n="hero.titlePre">Move USDC between testnets, </span><span class="grad" data-i18n="hero.titleEm">natively</span><span data-i18n="hero.titlePost">.</span></h1>
         <p data-i18n="hero.lead">
           Rail burns USDC on the chain you send from and Circle mints the same amount on the chain you send to.
           No wrapped tokens, no liquidity pools.
@@ -148,8 +148,17 @@
               <h2 id="bridge-title" data-i18n="bridge.title">Bridge USDC</h2>
               <p data-i18n="bridge.desc">Choose where your USDC is now and where it should arrive.</p>
             </div>
-            <span class="badge-soft" data-i18n="bridge.badge">Testnet</span>
+            <div class="net-switch" id="net-switch" role="group" aria-label="Network" data-i18n-aria-label="net.label">
+              <button type="button" data-network="testnet" aria-pressed="true" data-i18n="net.testnet">Testnet</button>
+              <button type="button" data-network="mainnet" aria-pressed="false" data-i18n="net.mainnet">Mainnet</button>
+            </div>
           </header>
+
+          <div class="mainnet-notice" id="mainnet-notice" role="note" hidden>
+            <strong data-i18n="notice.title">Mainnet: real funds</strong>
+            <p data-i18n="notice.text">You are moving real USDC. Rail is open-source software that has not been audited. Check the chains, the amount and your wallet's prompts before you sign. Transfers cannot be undone.</p>
+            <label class="ack"><input type="checkbox" id="mainnet-ack" /><span data-i18n="notice.ack">I understand and want to continue</span></label>
+          </div>
 
           <div class="route">
             <div class="field">
@@ -193,6 +202,7 @@
             <div><dt data-i18n="summary.time">Estimated time</dt><dd id="sum-time">About 1–3 minutes</dd></div>
             <div><dt data-i18n="summary.gas">Gas you need</dt><dd id="sum-gas"></dd></div>
           </dl>
+          <p class="fee-note" id="fee-note" hidden data-i18n="fee.note">Rail charges no fee. Circle's Fast Transfer may take a small fee from the amount you receive, and you pay network gas on both chains.</p>
 
           <button class="btn btn-primary btn-block" id="bridge-btn" type="button">Connect wallet to bridge</button>
           <p class="status-line" id="status-hint" role="status" aria-live="polite">You sign up to three wallet requests: approve, burn and mint.</p>
@@ -265,11 +275,11 @@
             <header class="card-head">
               <div>
                 <h2 id="help-title" data-i18n="help.title">Need test tokens?</h2>
-                <p data-i18n="help.desc">Two things are needed: testnet USDC to send and a little gas on both chains.</p>
+                <p id="help-desc" data-i18n="help.desc">Two things are needed: testnet USDC to send and a little gas on both chains.</p>
               </div>
             </header>
             <div class="help-grid">
-              <a class="help-item" href="https://faucet.circle.com" target="_blank" rel="noreferrer">
+              <a class="help-item" id="help-faucet" href="https://faucet.circle.com" target="_blank" rel="noreferrer">
                 <span class="help-icon usdc-icon" aria-hidden="true">$</span>
                 <span>
                   <strong data-i18n="help.faucetTitle">Circle USDC faucet</strong>
@@ -313,7 +323,7 @@
           <a href="https://github.com/slippage7/rail-bridge-arc/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer" data-i18n="footer.changelog">Changelog</a>
           <a href="mailto:railbridge.arc@gmail.com" data-i18n="footer.contact">Contact</a>
         </nav>
-        <p class="disclaimer" data-i18n="footer.disclaimer">
+        <p class="disclaimer" id="footer-disclaimer" data-i18n="footer.disclaimer">
           Testnet only: tokens on these networks have no real value and cannot be sold. Arc Testnet is provided by
           Circle Technology Services, LLC and is not a regulated financial service. Use Rail at your own risk and never
           send mainnet funds to a testnet address.
