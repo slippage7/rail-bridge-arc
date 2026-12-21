@@ -30,7 +30,7 @@ It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the off
 
 - **Native USDC.** Circle burns USDC on the source chain and mints it on the destination chain. Nothing is wrapped, locked or pooled.
 - **Self-custody.** Rail never asks for a private key. Your wallet signs every transaction, and Rail charges no fee.
-- **One interface, 25 chains, two networks.** Testnet is the default; switch to mainnet in the header. Includes Arc, where gas is paid in USDC.
+- **One interface, 25 chains, two networks.** Testnet is the default; switch to mainnet in the bridge card. Includes Arc, where gas is paid in USDC.
 - **Open and private.** MIT-licensed, no backend, no trackers, no cookies. See the [Privacy Policy](./PRIVACY.md).
 
 ## Features
@@ -57,7 +57,7 @@ A transfer usually takes about 1–3 minutes. From Ethereum Sepolia it can take 
 
 ## Supported networks
 
-Use the **Testnet | Mainnet** switch in the header, or open [`?network=mainnet`](https://www.railbridge.online/?network=mainnet). On mainnet Rail shows a notice about real funds and keeps the bridge button disabled until you confirm it, for every transfer. Mainnet has not been audited: start with a small amount.
+Use the **Testnet | Mainnet** switch in the bridge card, or open [`?network=mainnet`](https://www.railbridge.online/?network=mainnet). On mainnet Rail shows a notice about real funds and keeps the bridge button disabled until you confirm it, for every transfer. Mainnet has not been audited: start with a small amount.
 
 ### Testnets
 
@@ -90,7 +90,7 @@ Use the **Testnet | Mainnet** switch in the header, or open [`?network=mainnet`]
 | X Layer Testnet | `1952` | OKB | `X_Layer_Testnet` |
 
 The list comes from App Kit itself (`getSupportedChains("bridge", { chainType: "evm", isTestnet: true })`)
-and is stored in [`src/chains.json`](src/chains.json) (mainnet: [`src/chains.mainnet.json`](src/chains.mainnet.json), rebuilt with `npm run gen:chains:mainnet`). Two overrides are used:
+and is stored in [`src/chains.json`](src/chains.json) (mainnet: [`src/chains.mainnet.json`](src/chains.mainnet.json), rebuilt with `npm run gen:chains:mainnet`). Solana and Solana Devnet are out of scope because this UI uses an injected EVM wallet, while App Kit also lists them. Two overrides are used:
 
 - **Arc Testnet** uses the RPC `https://rpc.testnet.arc.io` (fallbacks: thirdweb and dRPC) and the explorer `https://explorer.testnet.arc.io`.
 - **Monad Testnet** uses the dRPC and thirdweb public RPCs, because the default RPC did not answer during testing.
@@ -160,7 +160,7 @@ Then open the `localhost` link that is printed.
 - `src/chains.json`: chain data (IDs, RPCs, explorers, gas tokens, USDC addresses).
 - `src/style.css`: design system, themes and animations.
 - `src/i18n.ts` and `src/locales/`: English and Turkish strings (both files must keep the same keys).
-- `contracts/RailReceipts.sol`: the receipts contract deployed on Arc Testnet.
+- `contracts/RailReceipts.sol`: experimental contract on Arc Testnet. The app does not call it. See [RISK.md](./RISK.md).
 - `.github/`: CI (typecheck and build), a weekly chain check and Dependabot configuration.
 - `PRIVACY.md`, `TERMS.md`, `RISK.md`, `SECURITY.md`, `CHANGELOG.md`: policies and release notes.
 - `scripts/`: chain check, fee proof and UI test scripts.
@@ -177,13 +177,9 @@ npm run check:chains # compare both chain lists with Circle App Kit and the live
 
 Node 20.19+ or 22.12+ is required (`.nvmrc` pins 22). CI runs the typecheck and the build on every push and pull request.
 
-## Deployed contracts
+## Experimental contract (unused by the app)
 
-| Name | Network | Address |
-|------|---------|---------|
-| RailReceipts | Arc Testnet | [0xB422ed516769F5bAeed3715b3BcdcCA1227148C3](https://testnet.arcscan.app/address/0xB422ed516769F5bAeed3715b3BcdcCA1227148C3) |
-
-RailReceipts records bridge receipts on-chain (source chain, destination chain, amount, burn tx hash) and emits a `BridgeRecorded` event. Verified on Arcscan. Compiled with Solidity 0.8.34, optimization disabled, EVM version osaka.
+[`contracts/RailReceipts.sol`](contracts/RailReceipts.sol) is an experiment on Arc Testnet at [`0xB422ed516769F5bAeed3715b3BcdcCA1227148C3`](https://explorer.testnet.arc.io/address/0xB422ed516769F5bAeed3715b3BcdcCA1227148C3), verified on the explorer as RailReceipts. The app does not call it. `record()` is public, so anyone can write a record, and those records are not proof of a transfer. See [RISK.md](./RISK.md).
 
 ## Disclaimer
 

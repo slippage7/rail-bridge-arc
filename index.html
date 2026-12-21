@@ -90,8 +90,8 @@
         </a>
 
         <nav class="topnav" aria-label="Useful links" data-i18n-aria-label="nav.label">
-          <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="nav.faucet">Faucet</a>
-          <a href="https://explorer.testnet.arc.io" target="_blank" rel="noreferrer" data-i18n="nav.explorer">Arc Explorer</a>
+          <a id="nav-faucet" href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="nav.faucet">Faucet</a>
+          <a id="nav-explorer" href="https://explorer.testnet.arc.io" target="_blank" rel="noreferrer" data-i18n="nav.explorer">Arc Explorer</a>
           <a href="https://docs.arc.io" target="_blank" rel="noreferrer" data-i18n="nav.docs">Docs</a>
         </nav>
 
@@ -164,7 +164,7 @@
             <div class="field">
               <div class="field-head">
                 <span class="field-label" id="from-label" data-i18n="field.from">From</span>
-                <span class="field-meta" id="from-balance">Connect a wallet to see your balance</span>
+                <span class="field-meta" id="from-balance" data-i18n="from.connectHint">Connect a wallet to see your balance</span>
               </div>
               <button class="chain-select" id="from-select" type="button" aria-labelledby="from-label from-select" aria-haspopup="dialog" data-side="from"></button>
             </div>
@@ -178,7 +178,7 @@
             <div class="field">
               <div class="field-head">
                 <span class="field-label" id="to-label" data-i18n="field.to">To</span>
-                <span class="field-meta" id="to-meta">USDC arrives at the same address</span>
+                <span class="field-meta" id="to-meta" data-i18n="to.sameAddress">USDC arrives at the same address</span>
               </div>
               <button class="chain-select" id="to-select" type="button" aria-labelledby="to-label to-select" aria-haspopup="dialog" data-side="to"></button>
             </div>
@@ -309,8 +309,8 @@
           <p data-i18n="footer.about">An open-source interface for Circle's Cross-Chain Transfer Protocol (CCTP) on testnets. Released under the MIT License.</p>
         </div>
         <nav class="footer-links" aria-label="Footer links" data-i18n-aria-label="footer.links">
-          <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="footer.faucet">USDC faucet</a>
-          <a href="https://explorer.testnet.arc.io" target="_blank" rel="noreferrer" data-i18n="footer.explorer">Arc Explorer</a>
+          <a id="footer-faucet" href="https://faucet.circle.com" target="_blank" rel="noreferrer" data-i18n="footer.faucet">USDC faucet</a>
+          <a id="footer-explorer" href="https://explorer.testnet.arc.io" target="_blank" rel="noreferrer" data-i18n="footer.explorer">Arc Explorer</a>
           <a href="https://docs.arc.io" target="_blank" rel="noreferrer" data-i18n="footer.arcDocs">Arc docs</a>
           <a href="https://developers.circle.com/cctp" target="_blank" rel="noreferrer" data-i18n="footer.cctpDocs">CCTP docs</a>
           <a href="https://github.com/slippage7/rail-bridge-arc" target="_blank" rel="noreferrer" data-i18n="footer.source">Source code</a>

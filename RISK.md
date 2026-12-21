@@ -13,7 +13,7 @@ Rail works on testnets (default) and on mainnet. On testnets the funds at stake 
 - **Right chain, right address.** USDC arrives at the same address on the destination chain. Make sure you control that address on that chain, and that the chains and amount are the ones you meant.
 - **Public RPC endpoints.** Rail reads balances through public RPC endpoints, which can be slow, rate-limited or wrong. Balances shown by Rail are a helper, not a guarantee.
 - **Protocol and service risk.** CCTP, Circle's attestation service, the chains and your wallet can fail, be paused, be upgraded or be attacked. Circle's own terms and risks apply.
-- **Scams.** Only use the official site. Rail never asks for your seed phrase or private key.
+- **Scams.** Only use <https://www.railbridge.online>. Rail never asks for your seed phrase or private key.
 
 ## Transfers
 

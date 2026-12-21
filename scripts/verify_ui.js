@@ -23,6 +23,9 @@ const dict = {
   tr: JSON.parse(readFileSync(new URL("../src/locales/tr.json", import.meta.url), "utf8")),
 };
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+// Same rule as addressUrl() in src/main.ts: keep the path in explorerTx.
+const addressBase = (explorerTx) => explorerTx.replace(/\/(?:tx|transaction)\/\{hash\}\/?$/, "").replace(/\/$/, "");
+const ADDR = "0x1111111111111111111111111111111111111111";
 
 let failures = 0;
 const check = (ok, msg) => { console.log(`${ok ? "✓" : "✗"} ${msg}`); if (!ok) failures++; };
@@ -97,6 +100,26 @@ async function mockBalances(page) {
   });
 }
 
+{
+  const expected = [
+    ["Avalanche", "https://subnets.avax.network/c-chain"],
+    ["Edge", "https://pro.edgex.exchange/en-US/explorer"],
+    ["X Layer", "https://www.oklink.com/xlayer"],
+    ["Injective", "https://injscan.com"],
+  ];
+  for (const [name, base] of expected) {
+    const c = mainnetChains.find((x) => x.name === name);
+    check(!!c && addressBase(c.explorerTx) === base, `${name} address page keeps ${base}`);
+  }
+  const fuji = chains.find((x) => x.name === "Avalanche Fuji");
+  check(addressBase(fuji.explorerTx) === "https://subnets-test.avax.network/c-chain", "Avalanche Fuji address page keeps /c-chain");
+  const dropped = [...chains, ...mainnetChains].filter((c) => {
+    const base = addressBase(c.explorerTx);
+    return base === c.explorerTx || base.includes("{hash}");
+  });
+  check(dropped.length === 0, `every explorerTx strips to an address base${dropped.length ? ": " + dropped.map((c) => c.name).join(", ") : ""}`);
+}
+
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
 const consoleErrors = [];
 
@@ -128,6 +151,7 @@ async function fullShot(page, path) {
   await page.screenshot({ path, fullPage: true });
 }
 const text = (page, sel) => page.$eval(sel, (e) => e.textContent.trim().replace(/\s+/g, " "));
+const hrefOf = (page, sel) => page.$eval(sel, (e) => e.href.replace(/\/$/, ""));
 const calls = (page, method) => page.evaluate((m) => window.__calls.filter((c) => c.method === m), method);
 
 async function pickChain(page, side, name) {
@@ -144,6 +168,8 @@ const page = await newPage({ width: 1280, height: 900, deviceScaleFactor: 1 }, "
 check((await page.title()).includes("Rail"), "page renders with title");
 check((await text(page, "#bridge-btn")) === "Connect wallet to bridge", "main button asks to connect before a wallet is connected");
 check(await page.$eval("#connect-btn", (e) => e.closest(".topbar") !== null), "connect button lives in the header");
+check(!(await page.$eval("#nav-faucet", (e) => e.hidden)) && !(await page.$eval("#footer-faucet", (e) => e.hidden)) && !(await page.$eval("#help-faucet", (e) => e.hidden)), "faucet links are shown on testnet");
+check((await hrefOf(page, "#nav-explorer")) === "https://explorer.testnet.arc.io" && (await hrefOf(page, "#footer-explorer")) === "https://explorer.testnet.arc.io", "header and footer Arc Explorer point at the testnet explorer");
 await page.screenshot({ path: `${OUT}/desktop-dark-disconnected.png` });
 
 // Chain pickers list every chain.
@@ -181,6 +207,14 @@ check(same[0] === "Arc_Testnet" && same[1] === "Base_Sepolia", "choosing the des
 await page.click("#swap-btn");
 await sleep(300);
 
+// Decimal errors update the help text before a wallet is connected. The button still asks to connect.
+await page.$eval("#amount", (e) => { e.value = ""; e.dispatchEvent(new Event("input")); });
+await page.type("#amount", "1.1234567");
+const decHelp = await page.$eval("#amount-help", (e) => ({ text: e.textContent.trim(), error: e.classList.contains("error"), invalid: document.getElementById("amount-box").classList.contains("invalid") }));
+check(decHelp.invalid && decHelp.error && decHelp.text === "Use at most 6 decimals", `decimal hint while disconnected: "${decHelp.text}"`);
+check((await text(page, "#bridge-btn")) === "Connect wallet to bridge", "a decimal error leaves the disconnected button as connect");
+await page.$eval("#amount", (e) => { e.value = "1.00"; e.dispatchEvent(new Event("input")); });
+
 // Connect.
 await page.click("#connect-btn");
 await sleep(2500);
@@ -190,6 +224,7 @@ const sw1 = await calls(page, "wallet_switchEthereumChain");
 check(sw1.some((c) => c.params[0].chainId === hex(84532)), "after connect the wallet is asked to switch to Base Sepolia (0x14a34)");
 check((await text(page, "#bridge-btn")) === "Bridge 1.00 USDC to Arc Testnet", `main button: "${await text(page, "#bridge-btn")}"`);
 check((await text(page, "#from-balance")).includes("100.00 USDC"), `source balance shown: "${await text(page, "#from-balance")}"`);
+check((await page.$eval("#view-address", (e) => e.href)) === `https://sepolia.basescan.org/address/${ADDR}`, "view on explorer uses the source chain address page");
 await page.screenshot({ path: `${OUT}/desktop-dark-connected.png` });
 
 // Invalid amounts.
@@ -385,6 +420,7 @@ await sleep(300);
 // A Turkish browser starts in Turkish; the saved choice wins over the browser language.
 const auto = await newPage({ width: 1280, height: 900 }, "dark", null, "tr-TR");
 check((await auto.evaluate(() => document.documentElement.lang)) === "tr" && (await text(auto, "#bridge-btn")) === dict.tr["button.connect"], "tr-TR browser defaults to Turkish");
+check((await text(auto, "#from-balance")) === dict.tr["from.connectHint"] && (await text(auto, "#to-meta")) === dict.tr["to.sameAddress"], "Turkish balance hints are translated before a wallet connects");
 check(!(await auto.evaluate(() => document.documentElement.classList.contains("i18n-pending"))), "page is revealed after translating");
 await auto.close();
 const saved = await newPage({ width: 1280, height: 900 }, "dark", "en", "tr-TR");
@@ -447,7 +483,8 @@ await fullShot(m, `${OUT}/mobile-light-full.png`);
   check(mp.url().includes("network=mainnet"), "Mainnet is kept in the page address (?network=mainnet)");
   check((await text("#brand-tag")).toLowerCase() === "mainnet", "header tag says Mainnet");
   check(await mp.$eval("#mainnet-notice", (e) => !e.hidden) && await mp.$eval("#fee-note", (e) => !e.hidden), "mainnet notice and fee note are shown");
-  check(await mp.$eval("#help-faucet", (e) => e.hidden), "faucet card is hidden on mainnet");
+  check(await mp.$eval("#nav-faucet", (e) => e.hidden) && await mp.$eval("#footer-faucet", (e) => e.hidden) && await mp.$eval("#help-faucet", (e) => e.hidden), "header, footer and help faucet links are hidden on mainnet");
+  check((await hrefOf(mp, "#nav-explorer")) === "https://explorer.arc.io" && (await hrefOf(mp, "#footer-explorer")) === "https://explorer.arc.io", "header and footer Arc Explorer point at https://explorer.arc.io");
   const route = `${await text("#from-select")} | ${await text("#to-select")}`;
   check(!/Sepolia|Testnet|Fuji|Amoy/.test(route) && route.includes("8453") && route.includes("5042"), `mainnet route is Base -> Arc: ${route.replace(/\s+/g, " ")}`);
   await mp.click("#from-select");
@@ -468,13 +505,23 @@ await fullShot(m, `${OUT}/mobile-light-full.png`);
   check(!opened.disabled && /^Bridge .* USDC to Arc$/.test(opened.label), `confirming the notice enables the button: "${opened.label}"`);
   check((await text("#sum-receive")).startsWith("Up to "), `mainnet summary says "Up to": "${await text("#sum-receive")}"`);
   await mp.screenshot({ path: `${OUT}/mainnet-desktop.png` });
+  for (const name of ["Avalanche", "Edge", "X Layer", "Injective"]) {
+    const c = mainnetChains.find((x) => x.name === name);
+    await pickChain(mp, "from", name);
+    const href = await mp.$eval("#view-address", (e) => e.href);
+    check(href === `${addressBase(c.explorerTx)}/address/${ADDR}`, `${name} view-on-explorer keeps the explorer path: ${href}`);
+  }
   await mp.click("#net-switch [data-network=testnet]");
   await sleep(400);
   check(!mp.url().includes("network="), "switching back removes ?network from the address");
   check(await mp.$eval("#mainnet-notice", (e) => e.hidden) && !(await mp.$eval("#mainnet-ack", (e) => e.checked)), "testnet hides the notice and clears the confirmation");
+  check(!(await mp.$eval("#nav-faucet", (e) => e.hidden)) && !(await mp.$eval("#footer-faucet", (e) => e.hidden)) && !(await mp.$eval("#help-faucet", (e) => e.hidden)), "faucet links return on testnet");
+  check((await hrefOf(mp, "#nav-explorer")) === "https://explorer.testnet.arc.io" && (await hrefOf(mp, "#footer-explorer")) === "https://explorer.testnet.arc.io", "Arc Explorer returns to the testnet explorer");
   await mp.goto(`${URL_.replace(/\/$/, "")}/?network=mainnet`, { waitUntil: "networkidle2" }).catch(() => {});
   await sleep(600);
   check((await text("#brand-tag")).toLowerCase() === "mainnet", "deep link ?network=mainnet opens on Mainnet");
+  check(await mp.$eval("#nav-faucet", (e) => e.hidden) && await mp.$eval("#footer-faucet", (e) => e.hidden), "deep link hides header and footer faucet links");
+  check((await hrefOf(mp, "#nav-explorer")) === "https://explorer.arc.io" && (await hrefOf(mp, "#footer-explorer")) === "https://explorer.arc.io", "deep link points Arc Explorer at https://explorer.arc.io");
   await mp.click("#lang-switch [data-lang=tr]");
   await sleep(400);
   const trText = await mp.evaluate(() => document.body.innerText);
