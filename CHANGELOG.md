@@ -4,6 +4,9 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Removed
+- The unused, unaudited `RailReceipts` experiment contract (`contracts/RailReceipts.sol`) and its documentation. The app never called it. The old testnet deployment stays on-chain but is no longer part of the project.
+
 ### Fixed
 - The weekly chain check no longer fails when a single public RPC is slow or blocks `eth_call` (it was failing on World Chain Sepolia). It retries, tries every RPC, and fails only on definite mistakes (wrong chain id, wrong decimals, SDK mismatch); RPC outages are printed as warnings.
 
