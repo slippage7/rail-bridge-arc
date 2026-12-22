@@ -160,7 +160,6 @@ Then open the `localhost` link that is printed.
 - `src/chains.json`: chain data (IDs, RPCs, explorers, gas tokens, USDC addresses).
 - `src/style.css`: design system, themes and animations.
 - `src/i18n.ts` and `src/locales/`: English and Turkish strings (both files must keep the same keys).
-- `contracts/RailReceipts.sol`: experimental contract on Arc Testnet. The app does not call it. See [RISK.md](./RISK.md).
 - `.github/`: CI (typecheck and build), a weekly chain check and Dependabot configuration.
 - `PRIVACY.md`, `TERMS.md`, `RISK.md`, `SECURITY.md`, `CHANGELOG.md`: policies and release notes.
 - `scripts/`: chain check, fee proof and UI test scripts.
@@ -176,10 +175,6 @@ npm run check:chains # compare both chain lists with Circle App Kit and the live
 ```
 
 Node 20.19+ or 22.12+ is required (`.nvmrc` pins 22). CI runs the typecheck and the build on every push and pull request.
-
-## Experimental contract (unused by the app)
-
-[`contracts/RailReceipts.sol`](contracts/RailReceipts.sol) is an experiment on Arc Testnet at [`0xB422ed516769F5bAeed3715b3BcdcCA1227148C3`](https://explorer.testnet.arc.io/address/0xB422ed516769F5bAeed3715b3BcdcCA1227148C3), verified on the explorer as RailReceipts. The app does not call it. `record()` is public, so anyone can write a record, and those records are not proof of a transfer. See [RISK.md](./RISK.md).
 
 ## Disclaimer
 

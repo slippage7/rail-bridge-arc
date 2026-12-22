@@ -476,6 +476,7 @@
       "decimals": 18
     },
     "rpcUrls": [
+      "https://rpc.xinfin.network",
       "https://erpc.xdcrpc.com",
       "https://erpc.xinfin.network"
     ],

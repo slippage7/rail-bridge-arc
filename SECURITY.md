@@ -18,7 +18,7 @@ Rail works on testnets (the default) and on mainnet, where it moves real funds. 
 ## What Rail is not
 
 - Rail's code has **not been independently audited**.
-- `contracts/RailReceipts.sol` is experimental, not audited and not used by the app. Anyone can write to it (see [RISK.md](./RISK.md)).
+- Rail deploys no smart contracts of its own. It only calls Circle's official contracts through App Kit.
 
 ## Reporting a vulnerability
 

@@ -31,7 +31,6 @@ Rail works on testnets (default) and on mainnet. On testnets the funds at stake 
 
 ## Software
 
-- **Experimental contract.** `contracts/RailReceipts.sol` is an experimental contract on Arc Testnet that can store a bridge receipt. It is not used by the app, it is not audited, and anyone can write any data to it. Do not treat its records as proof of anything.
 - **Open source.** The code is public and licensed under the MIT License. You use it at your own risk.
 
 ## Not financial advice

@@ -52,6 +52,9 @@ if (missing.length) {
 
 const out = [];
 // Same order as the testnet list, so both networks feel the same.
+// Extra public RPCs, listed first because the SDK endpoints were rate-limited or returned HTML.
+const EXTRA_RPC = { XDC: ["https://rpc.xinfin.network"] };
+
 for (const t of testnets) {
   const mainKey = Object.keys(BRAND_FROM).find((k) => BRAND_FROM[k] === t.key);
   const s = mainKey && sdkByKey[mainKey];
@@ -68,7 +71,7 @@ for (const t of testnets) {
     logo: t.logo,
     chainId: s.chainId,
     nativeCurrency: { name: s.nativeCurrency.name, symbol: s.nativeCurrency.symbol, decimals: s.nativeCurrency.decimals },
-    rpcUrls: s.rpcEndpoints,
+    rpcUrls: [...new Set([...(EXTRA_RPC[s.chain] ?? []), ...s.rpcEndpoints])],
     explorer: new URL(explorerTx.replace("{hash}", "0x")).origin,
     explorerTx,
     usdc: s.usdcAddress,
