@@ -1,6 +1,6 @@
 name: Chain check
 
-# Weekly: confirms src/chains.json still matches Circle App Kit and that every RPC answers.
+# Weekly: confirms src/chains.json and src/chains.mainnet.json still match Circle App Kit and that every RPC answers.
 on:
   schedule:
     - cron: "0 6 * * 1"
