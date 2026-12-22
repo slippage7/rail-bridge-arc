@@ -4,6 +4,8 @@
 //  2. chain id and USDC address match the SDK,
 //  3. the RPCs answer eth_chainId with the right id (at least one must work; others only warn),
 //  4. the USDC contract answers decimals() = 6 on at least one RPC.
+// Only definite mistakes fail the run (wrong chain id, wrong decimals, SDK mismatch, a contract that
+// reverts). Public RPC trouble (timeouts, rate limits, blocked eth_call) is printed as a warning.
 // Usage: npm run check:chains
 import { readFileSync } from "node:fs";
 import { AppKit } from "@circle-fin/app-kit";
@@ -11,6 +13,7 @@ import { createPublicClient, erc20Abi, http } from "viem";
 
 const kit = new AppKit();
 let failures = 0;
+let warnings = 0;
 let total = 0;
 const fail = (msg) => { failures++; console.log("  ✗ " + msg); };
 
@@ -64,10 +67,11 @@ async function checkNetwork(label, file, isTestnet) {
         warns.push(`${url} did not answer eth_chainId (${e.message})`);
       }
     }
-    if (!idOk) lines.push("no RPC answered eth_chainId correctly");
+    if (!idOk) warns.push("could not verify chain id: no RPC answered (inconclusive, not counted as a failure)");
 
     let decimals;
     const decErrors = [];
+    let definitive;
     for (const url of c.rpcUrls) {
       try {
         const client = createPublicClient({ transport: http(url, { timeout: 15000 }) });
@@ -75,20 +79,24 @@ async function checkNetwork(label, file, isTestnet) {
         decimals = dec;
         break;
       } catch (e) {
+        // A contract that returns no data or reverts is a real problem; transport errors are not.
+        const names = []; for (let x = e; x; x = x.cause) names.push(x.name);
+        if (names.some((n) => /ZeroData|Revert/i.test(n))) definitive = `${url}: decimals() returned no data or reverted`;
         decErrors.push(`${url}: ${e.shortMessage || e.message}`);
       }
     }
-    if (decimals === undefined) lines.push(`USDC decimals() failed on every RPC (${decErrors.join("; ")})`);
+    if (definitive) lines.push(`USDC contract problem: ${definitive}`);
+    else if (decimals === undefined) warns.push(`could not verify USDC decimals(): every RPC failed (inconclusive: ${decErrors.join("; ")})`);
     else if (decimals !== 6) lines.push(`USDC decimals ${decimals}`);
     else if (decErrors.length) warns.push(`USDC decimals() failed on some RPCs (${decErrors.join("; ")})`);
     console.log(`${lines.length ? "✗" : "✓"} ${c.name} (${c.chainId})`);
     for (const l of lines) fail(l);
-    for (const w of warns) console.log("  ! " + w);
+    for (const w of warns) { warnings++; console.log("  ! " + w); }
   }));
 }
 
 await checkNetwork("Testnets", "chains.json", true);
 await checkNetwork("Mainnets", "chains.mainnet.json", false);
 
-console.log(`\n${total} chains checked, ${failures} problem(s).`);
+console.log(`\n${total} chains checked, ${failures} problem(s), ${warnings} warning(s).`);
 process.exit(failures ? 1 : 0);

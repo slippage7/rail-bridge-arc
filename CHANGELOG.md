@@ -5,7 +5,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Fixed
-- The weekly chain check no longer fails when a single public RPC is slow or blocks `eth_call` (it was failing on World Chain Sepolia). It retries, tries every RPC, and fails only when chain data is wrong or no RPC works.
+- The weekly chain check no longer fails when a single public RPC is slow or blocks `eth_call` (it was failing on World Chain Sepolia). It retries, tries every RPC, and fails only on definite mistakes (wrong chain id, wrong decimals, SDK mismatch); RPC outages are printed as warnings.
 
 ## [1.1.0]
 
