@@ -4,6 +4,11 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Changed
+- The mainnet notice is now compact and uses one consistent type size.
+- Footer: consistent capitalization and text sizes, and the text now mentions testnet and mainnet.
+- "Rail Bridge" wordmark: both words now share one baseline and similar weight.
+
 ### Removed
 - The unused, unaudited `RailReceipts` experiment contract (`contracts/RailReceipts.sol`) and its documentation. The app never called it. The old testnet deployment stays on-chain but is no longer part of the project.
 

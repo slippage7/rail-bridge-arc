@@ -129,9 +129,10 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow,.rm-light,.rm-water{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
 .brand-mark { display: inline-flex; filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35)); }
 .brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
-.brand-name { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+.brand-name { display: inline-flex; align-items: baseline; gap: 0.26em; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap; }
 .brand-bridge {
-  font-weight: 500; letter-spacing: -0.02em;
+  display: inline-block; line-height: 1.1; padding-bottom: 0.12em; margin-bottom: -0.12em;
+  font-weight: 700; letter-spacing: -0.04em;
   background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .brand-tag {
@@ -486,12 +487,13 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
   display: grid; grid-template-columns: 1fr auto; gap: 20px 40px;
 }
 .footer-brand .brand-name { font-size: 18px; }
-.footer-brand p { margin: 6px 0 0; color: var(--text-2); font-size: 15px; max-width: 520px; }
+.footer-brand p { margin: 8px 0 0; color: var(--text-2); font-size: 14px; line-height: 1.55; max-width: 520px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-content: start; justify-content: flex-end; }
-.footer-links a { color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+.footer-links a { color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; }
 .footer-links a:hover { color: var(--text); text-decoration: underline; }
 .footer-legal { grid-column: 1 / -1; justify-content: flex-start; padding-top: 4px; }
 .footer-legal a { font-size: 14px; }
+.footer .disclaimer { font-size: 13px; line-height: 1.55; }
 .disclaimer { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-2); line-height: 1.6; }
 
 /* Chain picker ------------------------------------------------------------ */
@@ -645,15 +647,22 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
 .net-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .mainnet-notice {
-  margin: 0 0 18px; padding: 14px 16px; border-radius: 14px;
-  background: color-mix(in srgb, var(--warn) 11%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+  margin: 0 0 12px; padding: 9px 12px; border-radius: 10px;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 4px; align-items: start;
+  font-size: 13px; line-height: 1.45;
+  background: color-mix(in srgb, var(--warn) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent);
 }
 .mainnet-notice[hidden] { display: none; }
-.mainnet-notice strong { display: block; font-size: 14px; color: var(--warn-text); margin-bottom: 4px; }
-.mainnet-notice p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
-.mainnet-notice .ack { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text); }
-.mainnet-notice .ack input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.mainnet-notice::before {
+  content: "!"; grid-row: 1; width: 18px; height: 18px; border-radius: 50%; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; line-height: 1; color: var(--bg); background: var(--warn);
+}
+.mainnet-notice strong { display: inline; font-size: 13px; font-weight: 700; color: var(--warn-text); }
+.mainnet-notice p { margin: 0; grid-column: 2; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--text-2); }
+.mainnet-notice .ack { grid-column: 2; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--text); }
+.mainnet-notice .ack input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
 .fee-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-3); }
 .fee-note[hidden] { display: none; }
 body[data-network="mainnet"] .bridge-card { border-color: color-mix(in srgb, var(--warn) 40%, var(--border)); }
