@@ -5,7 +5,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Changed
-- One type scale across the interface (13/14/16 px for text instead of eight near-identical sizes) and sentence-case labels everywhere.
+- One type scale across the interface (13/14/16 px for text instead of eight near-identical sizes). Headings use Title Case; labels and body text use sentence case.
 
 ### Changed
 - The mainnet notice is now compact and uses one consistent type size.
