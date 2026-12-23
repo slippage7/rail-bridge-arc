@@ -37,7 +37,7 @@ It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the off
 ## Features
 
 - **25 testnets and 25 mainnet chains.** Every EVM chain that the installed App Kit can bridge with a browser wallet (list below). Send from any of them to any other one.
-- **Chain picker** with search (by name, chain ID or gas token), real chain logos and a one-click swap button. Logos are self-hosted in `public/chains/` (testnets use their parent network's logo, see `SOURCES.md`); if one ever fails to load, a monogram in the chain's color is shown instead.
+- **Chain picker** with search (by name, chain ID or gas token), real chain logos and a one-click swap button. Logos are self-hosted in `public/chains/` (testnets use their parent network's logo, see `public/chains/SOURCES.md`); if one ever fails to load, a monogram in the chain's color is shown instead.
 - **English and Turkish:** an EN | TR toggle in the header. The choice is remembered; the first visit follows the browser language. Strings live in `src/locales/en.json` and `src/locales/tr.json` (same keys), handled by the small `src/i18n.ts`.
 - **Wallet in the header.** Connect from the top-right button. Once connected, a short address chip lets you copy the address, open it in the explorer, or disconnect.
 - **Automatic network switching.** Rail asks your wallet to switch to the source chain. If the wallet does not know the chain yet (error `4902`), Rail adds it with the right RPC, explorer and gas token.

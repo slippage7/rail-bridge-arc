@@ -128,7 +128,7 @@ p { text-wrap: pretty; }
 .brand-name { display: inline-flex; align-items: baseline; gap: 0.16em; font-size: 25px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
 .brand-bridge {
   display: inline-block; font-weight: 800; letter-spacing: -0.04em;
-  color: #4F6BFF;
+  color: #3550E8;
 }
 :root[data-theme="dark"] .brand-bridge { color: #7F98FF; }
 .brand-tag {
