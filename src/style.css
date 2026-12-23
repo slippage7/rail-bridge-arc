@@ -474,8 +474,9 @@ html.i18n-pending body { visibility: hidden; }
   transition: background 0.2s var(--ease), border-color 0.2s, transform 0.2s var(--ease);
 }
 a.help-item:hover { background: var(--hover); border-color: var(--border-strong); transform: translateY(-1px); }
-.help-item strong { display: block; font-size: 15px; }
-.help-item span span { display: block; font-size: 14px; color: var(--text-2); margin-top: 2px; }
+.help-card .card-head p { font-size: 14px; line-height: 1.5; }
+.help-item strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.help-item span span { display: block; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--text-2); margin-top: 2px; }
 .help-icon { flex: none; }
 .gas-icon { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--warn-text); background: color-mix(in srgb, var(--warn) 16%, transparent); }
 .help-arrow { margin-left: auto; color: var(--text-3); font-weight: 700; }
@@ -674,3 +675,4 @@ body[data-network="mainnet"] .brand-tag { color: var(--success-text); }
   .net-switch button { padding: 0 10px; }
 }
 .help-item[hidden] { display: none; }
+body[data-network="mainnet"] .help-grid { grid-template-columns: 1fr; }
