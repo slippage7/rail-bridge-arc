@@ -5,6 +5,9 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- New, calmer emblem: white bridge shapes on a deep blue tile with a soft shadow. A gentle glow pulses around the shapes and a light travels along the cable and deck (turned off with `prefers-reduced-motion`). Applies to the header, favicon, Apple touch icon, README banner and social preview.
+
+### Changed
 - One type scale across the interface (13/14/16 px for text instead of eight near-identical sizes). Headings use Title Case; labels and body text use sentence case.
 
 ### Changed

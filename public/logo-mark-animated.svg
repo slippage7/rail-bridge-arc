@@ -2,38 +2,33 @@
   <style>.rm-glow{animation:rm-breathe 3.2s ease-in-out infinite}
 .rm-flow{stroke-dasharray:9 91;stroke-dashoffset:9;animation:rm-run 2.8s cubic-bezier(.45,0,.55,1) infinite}
 .rm-flow2{animation-delay:1.4s}
-.rm-light{animation:rm-blink 2.8s ease-in-out infinite}.rm-light2{animation-delay:1.4s}
-.rm-water{animation:rm-drift 4s linear infinite}
-@keyframes rm-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes rm-breathe{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes rm-run{0%{stroke-dashoffset:9}100%{stroke-dashoffset:-91}}
-@keyframes rm-blink{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes rm-drift{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow,.rm-light,.rm-water{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}</style>
+@media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}</style>
   <defs>
-    <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c7dff"/><stop offset="0.55" stop-color="#4f7bff"/><stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
-    <radialGradient id="as" cx="0.25" cy="0.12" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <filter id="ab" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.7"/></filter>
+    <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B78FF"/><stop offset="1" stop-color="#1F31BE"/></linearGradient>
+    <linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.30"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="aw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5FF"/></linearGradient>
+    <filter id="ab" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.1"/></filter>
+    <filter id="ad" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.1" stdDeviation="1.1" flood-color="#0B1680" flood-opacity="0.38"/></filter>
     </defs>
   <rect width="64" height="64" rx="18" fill="url(#ag)"/><rect width="64" height="64" rx="18" fill="url(#as)"/>
+  <g class="rm-glow" filter="url(#ab)" opacity="0.55" style="mix-blend-mode:screen"><rect x="18.05" y="16.5" width="5.4" height="28.5" rx="2.7" fill="#BFD0FF"/>
+    <rect x="40.55" y="16.5" width="5.4" height="28.5" rx="2.7" fill="#BFD0FF"/>
+    <path d="M26.4 26.5V44M32 29V44M37.6 26.5V44" stroke="#BFD0FF" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M7 41C12 30 16 21 20.75 17Q32 41 43.25 17C48 21 52 30 57 41" fill="none" stroke="#BFD0FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="5" y="44" width="54" height="5.4" rx="2.7" fill="#BFD0FF"/>
+    <rect x="14" y="53.2" width="36" height="3.6" rx="1.8" fill="#C4D2FF" opacity="0.9"/></g>
+  <g filter="url(#ad)"><rect x="18.05" y="16.5" width="5.4" height="28.5" rx="2.7" fill="url(#aw)"/>
+    <rect x="40.55" y="16.5" width="5.4" height="28.5" rx="2.7" fill="url(#aw)"/>
+    <path d="M26.4 26.5V44M32 29V44M37.6 26.5V44" stroke="url(#aw)" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M7 41C12 30 16 21 20.75 17Q32 41 43.25 17C48 21 52 30 57 41" fill="none" stroke="url(#aw)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="5" y="44" width="54" height="5.4" rx="2.7" fill="url(#aw)"/>
+    <rect x="14" y="53.2" width="36" height="3.6" rx="1.8" fill="#C4D2FF" opacity="0.9"/></g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#a5f3fc" filter="url(#ab)" class="rm-glow" opacity="0.9">
-      <path d="M10 41L22 18Q32 37 42 18L54 41" stroke-width="3.6"/><path d="M22 18V43M42 18V43" stroke-width="4"/><path d="M8 44.5H56" stroke-width="4"/>
-    </g>
-    <g stroke="#fff">
-      <path d="M27 25V42M32 27.5V42M37 25V42" stroke-width="1.7" opacity="0.75"/>
-      <path d="M10 41L22 18Q32 37 42 18L54 41" stroke-width="2.8"/>
-      <path d="M22 17V44M42 17V44" stroke-width="4"/>
-      <path d="M7 44.5H57" stroke-width="4.4"/>
-    </g>
-    <g class="rm-beam">
-      <path d="M10 41L22 18Q32 37 42 18L54 41" pathLength="100" stroke="#22d3ee" stroke-width="5.4" filter="url(#ab)" class="rm-flow"/>
-      <path d="M10 41L22 18Q32 37 42 18L54 41" pathLength="100" stroke="#ecfeff" stroke-width="3.4" class="rm-flow"/>
-      <path d="M7 44.5H57" pathLength="100" stroke="#22d3ee" stroke-width="6" filter="url(#ab)" class="rm-flow rm-flow2"/>
-      <path d="M7 44.5H57" pathLength="100" stroke="#ecfeff" stroke-width="3.6" class="rm-flow rm-flow2"/>
-    </g>
+    <path d="M7 41C12 30 16 21 20.75 17Q32 41 43.25 17C48 21 52 30 57 41" pathLength="100" stroke="#9FB6FF" stroke-width="5.2" filter="url(#ab)" class="rm-flow"/>
+    <path d="M7 41C12 30 16 21 20.75 17Q32 41 43.25 17C48 21 52 30 57 41" pathLength="100" stroke="#FFFFFF" stroke-width="2.6" class="rm-flow"/>
+    <path d="M7.5 47H56.5" pathLength="100" stroke="#9FB6FF" stroke-width="6" filter="url(#ab)" class="rm-flow rm-flow2"/>
+    <path d="M7.5 47H56.5" pathLength="100" stroke="#FFFFFF" stroke-width="3" class="rm-flow rm-flow2"/>
   </g>
-  <circle cx="22" cy="16.2" r="2.7" fill="#22d3ee" class="rm-light"/><circle cx="42" cy="16.2" r="2.7" fill="#22d3ee" class="rm-light rm-light2"/>
-  <path d="M10 52H54" stroke="#fff" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5" class="rm-water"/>
 </svg>

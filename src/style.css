@@ -120,13 +120,9 @@ p { text-wrap: pretty; }
 .rm-glow{animation:rm-breathe 3.2s ease-in-out infinite}
 .rm-flow{stroke-dasharray:9 91;stroke-dashoffset:9;animation:rm-run 2.8s cubic-bezier(.45,0,.55,1) infinite}
 .rm-flow2{animation-delay:1.4s}
-.rm-light{animation:rm-blink 2.8s ease-in-out infinite}.rm-light2{animation-delay:1.4s}
-.rm-water{animation:rm-drift 4s linear infinite}
-@keyframes rm-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes rm-breathe{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes rm-run{0%{stroke-dashoffset:9}100%{stroke-dashoffset:-91}}
-@keyframes rm-blink{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes rm-drift{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow,.rm-light,.rm-water{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
 .brand-mark { display: inline-flex; filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35)); }
 .brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
 .brand-name { display: inline-flex; align-items: baseline; gap: 0.26em; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap; }
