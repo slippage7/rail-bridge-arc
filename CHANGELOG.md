@@ -5,6 +5,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Added
+- A footer line saying that automated tests and CodeQL scanning run on every change, linking to SECURITY.md.
 - Stronger automated checks. CI now also runs offline data checks (`npm run check:data`), a browser smoke test (`npm run smoke:ui`) and a dependency audit that fails on critical advisories. A CodeQL code-scanning workflow runs on every push, every pull request and weekly. All workflows use read-only permissions.
 
 ### Changed

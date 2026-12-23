@@ -179,6 +179,8 @@
   "help.gasTitle": "Gas on Both Chains",
   "help.gasText": "Each chain charges gas in its own coin. On Arc gas is paid in USDC.",
   "footer.about": "An open-source interface for Circle's Cross-Chain Transfer Protocol (CCTP), on testnet and mainnet. Released under the MIT License.",
+  "footer.checks": "Automated tests and CodeQL code scanning run on every change.",
+  "footer.checksLink": "Details",
   "footer.links": "Footer links",
   "footer.faucet": "USDC Faucet",
   "footer.explorer": "Arc Explorer",

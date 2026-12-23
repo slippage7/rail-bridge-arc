@@ -484,6 +484,8 @@ a.help-item:hover { background: var(--hover); border-color: var(--border-strong)
   display: grid; grid-template-columns: 1fr auto; gap: 20px 40px;
 }
 .footer-brand .brand-name { font-size: 18px; }
+.footer-brand .footer-checks { margin-top: 6px; font-size: 13px; color: var(--text-3); }
+.footer-brand .footer-checks a { color: var(--text-2); text-underline-offset: 3px; }
 .footer-brand p { margin: 8px 0 0; color: var(--text-2); font-size: 14px; line-height: 1.55; max-width: 520px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-content: start; justify-content: flex-end; }
 .footer-links a { color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; }

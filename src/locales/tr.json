@@ -179,6 +179,8 @@
   "help.gasTitle": "İki Ağda da İşlem Ücreti",
   "help.gasText": "Her ağ, işlem ücretini kendi yerel token'ıyla alır. Arc ağında ücret USDC ile ödenir.",
   "footer.about": "Circle'ın Zincirler Arası Transfer Protokolü (CCTP) için test ağında ve ana ağda çalışan açık kaynaklı bir arayüz. MIT Lisansı ile yayımlanmıştır.",
+  "footer.checks": "Her değişiklikte otomatik testler ve CodeQL kod taraması çalışır.",
+  "footer.checksLink": "Ayrıntılar",
   "footer.links": "Alt bilgi bağlantıları",
   "footer.faucet": "USDC Faucet",
   "footer.explorer": "Arc Gezgini",
