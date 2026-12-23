@@ -146,6 +146,8 @@ Then open the `localhost` link that is printed.
 - `npm run preview`: serve the built site.
 - `npm run typecheck`: check the TypeScript code.
 - `npm run gen:chains:mainnet`: rebuild `src/chains.mainnet.json` from App Kit.
+- `npm run check:data`: offline checks of both chain lists and the English/Turkish texts.
+- `npm run smoke:ui`: browser smoke test against `vite preview` (no wallet, no network).
 - `npm run check:chains`: compare `src/chains.json` and `src/chains.mainnet.json` with App Kit and test every RPC and USDC contract.
 - `npm run proof`: ask App Kit for bridge fee estimates on several routes. It only reads data, so no funds are needed.
   - Pick routes yourself: `npm run proof -- Base_Sepolia:Arc_Testnet Arc_Testnet:Polygon_Amoy_Testnet`
