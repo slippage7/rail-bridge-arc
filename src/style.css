@@ -125,7 +125,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion:reduce){.rm-glow,.rm-flow{animation:none}.rm-flow{stroke-dasharray:none;opacity:0}}
 .brand-mark { display: inline-flex; filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.35)); }
 .brand-text { display: flex; flex-direction: column; gap: 5px; line-height: 1; }
-.brand-name { display: inline-flex; align-items: baseline; gap: 0.24em; font-size: 24px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+.brand-name { display: inline-flex; align-items: baseline; gap: 0.16em; font-size: 25px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
 .brand-bridge {
   display: inline-block; font-weight: 800; letter-spacing: -0.04em;
   color: #4F6BFF;
