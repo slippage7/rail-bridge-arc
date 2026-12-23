@@ -166,7 +166,7 @@ async function pickChain(page, side, name) {
 // ---------------------------------------------------------------- desktop
 const page = await newPage({ width: 1280, height: 900, deviceScaleFactor: 1 }, "dark");
 check((await page.title()).includes("Rail"), "page renders with title");
-check((await text(page, "#bridge-btn")) === "Connect wallet to bridge", "main button asks to connect before a wallet is connected");
+check((await text(page, "#bridge-btn")) === "Connect Wallet to Bridge", "main button asks to connect before a wallet is connected");
 check(await page.$eval("#connect-btn", (e) => e.closest(".topbar") !== null), "connect button lives in the header");
 check(!(await page.$eval("#nav-faucet", (e) => e.hidden)) && !(await page.$eval("#footer-faucet", (e) => e.hidden)) && !(await page.$eval("#help-faucet", (e) => e.hidden)), "faucet links are shown on testnet");
 check((await hrefOf(page, "#nav-explorer")) === "https://explorer.testnet.arc.io" && (await hrefOf(page, "#footer-explorer")) === "https://explorer.testnet.arc.io", "header and footer Arc Explorer point at the testnet explorer");
@@ -212,7 +212,7 @@ await page.$eval("#amount", (e) => { e.value = ""; e.dispatchEvent(new Event("in
 await page.type("#amount", "1.1234567");
 const decHelp = await page.$eval("#amount-help", (e) => ({ text: e.textContent.trim(), error: e.classList.contains("error"), invalid: document.getElementById("amount-box").classList.contains("invalid") }));
 check(decHelp.invalid && decHelp.error && decHelp.text === "Use at most 6 decimals", `decimal hint while disconnected: "${decHelp.text}"`);
-check((await text(page, "#bridge-btn")) === "Connect wallet to bridge", "a decimal error leaves the disconnected button as connect");
+check((await text(page, "#bridge-btn")) === "Connect Wallet to Bridge", "a decimal error leaves the disconnected button as connect");
 await page.$eval("#amount", (e) => { e.value = "1.00"; e.dispatchEvent(new Event("input")); });
 
 // Connect.
@@ -299,7 +299,7 @@ await sleep(300);
 await page.screenshot({ path: `${OUT}/desktop-light-account-menu.png` });
 await page.click("#disconnect-btn");
 await sleep(500);
-check(!(await page.$eval("#connect-btn", (e) => e.hidden)) && (await text(page, "#bridge-btn")) === "Connect wallet to bridge", "disconnect returns to the connect state");
+check(!(await page.$eval("#connect-btn", (e) => e.hidden)) && (await text(page, "#bridge-btn")) === "Connect Wallet to Bridge", "disconnect returns to the connect state");
 
 // ---------------------------------------------------------------- language + logos
 // Dictionaries: same keys, and every key used by the app exists.
@@ -389,7 +389,7 @@ await page.click("#connect-btn");
 await sleep(2500);
 const trBtn = await text(page, "#bridge-btn");
 // The amount typed in English (2.5) now shows with a decimal comma.
-check(/^2,5 USDC'yi .+ ağına köprüle$/.test(trBtn), `TR bridge button: "${trBtn}"`);
+check(/^2,5 USDC'yi .+ Ağına Köprüle$/.test(trBtn), `TR bridge button: "${trBtn}"`);
 await page.$eval("#amount", (e) => (e.value = ""));
 await page.type("#amount", "2,5");
 check(!(await page.$eval("#bridge-btn", (e) => e.disabled)) && (await text(page, "#bridge-btn")).startsWith("2,5 USDC'yi"), "TR amount \"2,5\" (decimal comma) is accepted");
