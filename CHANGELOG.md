@@ -5,6 +5,9 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- One type scale across the interface (13/14/16 px for text instead of eight near-identical sizes) and sentence-case labels everywhere.
+
+### Changed
 - The mainnet notice is now compact and uses one consistent type size.
 - Footer: consistent capitalization and text sizes, and the text now mentions testnet and mainnet.
 - "Rail Bridge" wordmark: both words now share one baseline and similar weight.
