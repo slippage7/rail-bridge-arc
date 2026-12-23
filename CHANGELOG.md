@@ -4,6 +4,9 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+### Added
+- Stronger automated checks. CI now also runs offline data checks (`npm run check:data`), a browser smoke test (`npm run smoke:ui`) and a dependency audit that fails on critical advisories. A CodeQL code-scanning workflow runs on every push, every pull request and weekly. All workflows use read-only permissions.
+
 ### Changed
 - New, calmer emblem: white bridge shapes on a deep blue tile with a soft shadow. A gentle glow pulses around the shapes and a light travels along the cable and deck (turned off with `prefers-reduced-motion`). Applies to the header, favicon, Apple touch icon, README banner and social preview.
 

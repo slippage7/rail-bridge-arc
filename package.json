@@ -16,6 +16,8 @@
     "typecheck": "tsc --noEmit",
     "proof": "node scripts/proof_bridge.js",
     "check:chains": "node scripts/check_chains.js",
+    "check:data": "node scripts/check_data.js",
+    "smoke:ui": "node scripts/smoke_ui.js",
     "verify:ui": "node scripts/verify_ui.js",
     "gen:chains:mainnet": "node scripts/gen_mainnet_chains.mjs"
   },

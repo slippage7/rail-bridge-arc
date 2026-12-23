@@ -12,7 +12,7 @@ Rail works on testnets (the default) and on mainnet, where it moves real funds. 
 - **Input checks.** Amounts are validated (positive, at most 6 decimals, not above your balance) and the source and destination chains are checked before a transfer starts.
 - **Wallet requests.** Rail asks your wallet to switch to the source chain, or to add it with the right RPC, explorer and gas token if the wallet does not know it.
 - **Chain data checks.** A weekly workflow (`npm run check:chains`) compares both chain lists (testnet and mainnet) with Circle's App Kit, confirms that every chain's RPC returns the right chain ID and that every USDC contract reports 6 decimals.
-- **Dependencies.** Versions are pinned in `package-lock.json`, CI installs with `npm ci`, and Dependabot proposes updates weekly. CI runs the type check and the build on every push and pull request.
+- **Dependencies.** Versions are pinned in `package-lock.json`, CI installs with `npm ci`, and Dependabot proposes updates weekly. CI runs the type check, offline data checks, a browser smoke test and the build on every push and pull request, plus a dependency audit that fails on critical advisories. CodeQL code scanning runs on every push, every pull request and weekly.
 - **Scripts.** `npm run proof` only asks App Kit for fee estimates. Never put a key that holds real funds in `.env` (see `.env.example`).
 
 ## What Rail is not
