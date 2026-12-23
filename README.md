@@ -9,7 +9,8 @@
   <img alt="Testnet and mainnet" src="https://img.shields.io/badge/network-testnet_%2B_mainnet-F59E0B?style=flat-square" />
   <img alt="25 chains" src="https://img.shields.io/badge/chains-25-22C55E?style=flat-square" />
   <a href="./CHANGELOG.md"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3D5AF1?style=flat-square" /></a>
-  <a href="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/slippage7/rail-bridge-arc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/slippage7/rail-bridge-arc/ci.yml?branch=main&label=CI&style=flat-square" /></a>
+  <a href="https://github.com/slippage7/rail-bridge-arc/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/slippage7/rail-bridge-arc/codeql.yml?branch=main&label=CodeQL&style=flat-square" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8A92B4?style=flat-square" /></a>
 </p>
 
@@ -20,7 +21,7 @@ Cross-Chain Transfer Protocol (CCTP). USDC is burned on the chain you send from 
 the same amount on the chain you send to: no wrapped tokens and no liquidity pools.
 
 It is built with Vite, plain TypeScript, HTML and CSS (no framework) and the official
-[Circle App Kit](https://developers.circle.com/app-kit). It has no trackers or analytics, and the font is self-hosted.
+[Circle App Kit](https://developers.circle.com/app-kit). It has no trackers or analytics, and the font is self-hosted. Every change runs automated tests and CodeQL code scanning (this is automated checking, not an independent audit).
 
 **App:** [railbridge.online](https://www.railbridge.online) · **CCTP docs:** [developers.circle.com/cctp](https://developers.circle.com/cctp) · **Arc docs:** [docs.arc.io](https://docs.arc.io) · **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
 
