@@ -60,7 +60,7 @@ for (const t of testnets) {
     continue;
   }
   // Arc mainnet uses the Etherscan-built explorer instead of the SDK default.
-  const EXPLORER_OVERRIDE = { arc: "https://arc.etherscan.io/tx/{hash}" };
+  const EXPLORER_OVERRIDE = { Arc: "https://arc.etherscan.io/tx/{hash}" };
   const explorerTx = EXPLORER_OVERRIDE[s.chain] ?? s.explorerUrl; // e.g. https://basescan.org/tx/{hash}
   out.push({
     key: s.chain,
