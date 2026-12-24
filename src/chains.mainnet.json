@@ -14,8 +14,8 @@
     "rpcUrls": [
       "https://rpc.mainnet.arc.io/"
     ],
-    "explorer": "https://explorer.arc.io",
-    "explorerTx": "https://explorer.arc.io/tx/{hash}",
+    "explorer": "https://arc.etherscan.io",
+    "explorerTx": "https://arc.etherscan.io/tx/{hash}",
     "usdc": "0x3600000000000000000000000000000000000000",
     "cctpDomain": 26
   },

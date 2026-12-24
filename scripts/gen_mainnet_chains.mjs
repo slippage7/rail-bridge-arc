@@ -59,7 +59,9 @@ for (const t of testnets) {
     console.warn(`skip ${t.key}: App Kit has no mainnet counterpart (${mainKey ?? "unmapped"})`);
     continue;
   }
-  const explorerTx = s.explorerUrl; // e.g. https://basescan.org/tx/{hash}
+  // Arc mainnet uses the Etherscan-built explorer instead of the SDK default.
+  const EXPLORER_OVERRIDE = { arc: "https://arc.etherscan.io/tx/{hash}" };
+  const explorerTx = EXPLORER_OVERRIDE[s.chain] ?? s.explorerUrl; // e.g. https://basescan.org/tx/{hash}
   out.push({
     key: s.chain,
     name: s.name,

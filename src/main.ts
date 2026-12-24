@@ -272,7 +272,7 @@ function applyNetworkUi() {
   helpFaucet.hidden = main;
   navFaucet.hidden = main;
   footerFaucet.hidden = main;
-  const arcExplorer = main ? "https://explorer.arc.io" : "https://explorer.testnet.arc.io";
+  const arcExplorer = main ? "https://arc.etherscan.io" : "https://explorer.testnet.arc.io";
   navExplorer.href = arcExplorer;
   footerExplorer.href = arcExplorer;
   setText(footerDisclaimer, main ? "footer.disclaimerMainnet" : "footer.disclaimer");
