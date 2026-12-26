@@ -193,7 +193,7 @@
   "footer.risks": "Risks",
   "footer.security": "Security",
   "footer.changelog": "Changelog",
-  "footer.contact": "Contact",
+  "footer.contact": "sezer@railbridge.online",
   "footer.disclaimer": "Testnet only: tokens on these networks have no real value and cannot be sold. Arc Testnet is provided by Circle Technology Services, LLC and is not a regulated financial service. Use Rail at your own risk and never send mainnet funds to a testnet address.",
   "picker.fromTitle": "Select Source Chain",
   "picker.toTitle": "Select Destination Chain",
