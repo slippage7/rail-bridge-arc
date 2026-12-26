@@ -35,4 +35,4 @@ Rail does not give financial, legal or tax advice.
 
 ## 8. Changes and contact
 
-These terms can change. The latest version is always in this repository, with its date. For questions, write to <railbridge.arc@gmail.com> or open an issue at <https://github.com/slippage7/rail-bridge-arc/issues>. To report a security problem, see [SECURITY.md](./SECURITY.md).
+These terms can change. The latest version is always in this repository, with its date. For questions, write to <sezer@railbridge.online> or open an issue at <https://github.com/slippage7/rail-bridge-arc/issues>. To report a security problem, see [SECURITY.md](./SECURITY.md).

@@ -25,7 +25,7 @@ Rail works on testnets (the default) and on mainnet, where it moves real funds. 
 
 Please report problems privately, not in a public issue:
 
-1. Open a private security advisory at <https://github.com/slippage7/rail-bridge-arc/security/advisories/new> (preferred), or e-mail <railbridge.arc@gmail.com> if you cannot use GitHub.
+1. Open a private security advisory at <https://github.com/slippage7/rail-bridge-arc/security/advisories/new> (preferred), or e-mail <sezer@railbridge.online> if you cannot use GitHub.
 2. Include a description, the steps to reproduce it and the affected chain, browser or wallet if relevant.
 
 Please allow reasonable time for a fix before any public disclosure. Reports about the testnets, Circle's services or wallets themselves should go to their own maintainers.

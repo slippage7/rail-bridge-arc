@@ -37,6 +37,6 @@ Rail works on testnets (default) and on mainnet. On testnets the funds at stake 
 
 Rail does not give financial, legal or tax advice. Never use it with funds you cannot afford to lose.
 
-Questions: <railbridge.arc@gmail.com>.
+Questions: <sezer@railbridge.online>.
 
 See also: [Terms of Use](./TERMS.md), [Privacy Policy](./PRIVACY.md), [Security](./SECURITY.md).

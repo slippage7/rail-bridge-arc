@@ -192,7 +192,7 @@ Testnet is the default: its tokens have no real value, and you should never send
 
 ## Contact
 
-E-mail: [railbridge.arc@gmail.com](mailto:railbridge.arc@gmail.com). Bug reports and questions: [GitHub issues](https://github.com/slippage7/rail-bridge-arc/issues). Security problems: use a [private security advisory](https://github.com/slippage7/rail-bridge-arc/security/advisories/new), not a public issue.
+E-mail: [sezer@railbridge.online](mailto:sezer@railbridge.online). Bug reports and questions: [GitHub issues](https://github.com/slippage7/rail-bridge-arc/issues). Security problems: use a [private security advisory](https://github.com/slippage7/rail-bridge-arc/security/advisories/new), not a public issue.
 
 ## License
 
