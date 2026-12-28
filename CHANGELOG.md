@@ -5,6 +5,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Added
+- Continue an unfinished transfer. If a bridge stops (wallet prompt closed, network error), Rail keeps the transfer in this browser and shows **Continue Transfer** (after the burn step) or **Try Again** (before it), plus **Dismiss**. It also survives a page reload. Uses App Kit's `retryBridge`; a new transfer is blocked until a burned one is finished or dismissed.
 - `robots.txt`, `sitemap.xml` and basic security headers (`vercel.json`: nosniff, referrer policy, no framing, restricted browser features).
 - A footer line saying that automated tests and CodeQL scanning run on every change, linking to SECURITY.md.
 - Stronger automated checks. CI now also runs offline data checks (`npm run check:data`), a browser smoke test (`npm run smoke:ui`) and a dependency audit that fails on critical advisories. A CodeQL code-scanning workflow runs on every push, every pull request and weekly. All workflows use read-only permissions.

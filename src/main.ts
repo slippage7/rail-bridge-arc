@@ -560,7 +560,9 @@ function switchNetwork(next: Network) {
   applyNetworkUi();
   resetSteps();
   setChip(progressState, "chip.ready");
+  loadPending();
   renderRoute();
+  renderResume();
   onSourceChanged();
 }
 
@@ -710,6 +712,11 @@ function setBridgeButtonState() {
   if (!connectedAddress) {
     bridgeBtn.disabled = connecting;
     setText(bridgeBtn, connecting ? "button.connecting" : "button.connect");
+    return;
+  }
+  if (pending && pendingHasBurn(pending)) {
+    bridgeBtn.disabled = true;
+    setText(bridgeBtn, "button.finishFirst");
     return;
   }
   if (error || amount === null) {
@@ -892,6 +899,94 @@ function listenToWallet(ethereum: any) {
 }
 
 // ---------------------------------------------------------------------------
+// Unfinished transfers: remember a failed or interrupted bridge so it can be continued
+// ---------------------------------------------------------------------------
+
+type Pending = {
+  network: Network;
+  amount: string;
+  fromKey: string;
+  toKey: string;
+  address: string;
+  result: any; // App Kit BridgeResult (JSON-safe copy)
+};
+
+const pendingStorageKey = () => (network === "mainnet" ? "rail:pending:mainnet" : "rail:pending");
+const resumeBox = $("resume");
+const resumeText = $("resume-text");
+const resumeBtn = $<HTMLButtonElement>("resume-btn");
+const resumeDismissBtn = $<HTMLButtonElement>("resume-dismiss");
+let pending: Pending | null = null;
+
+function jsonSafe(value: any): any {
+  // Drop raw error objects (they can hold circular data) and turn bigint into strings.
+  return JSON.parse(JSON.stringify(value, (k, v) => (k === "error" ? undefined : typeof v === "bigint" ? v.toString() : v)));
+}
+
+function pendingHasBurn(p: Pending): boolean {
+  return (p.result?.steps ?? []).some((step: any) => /burn/i.test(step?.name ?? "") && step?.state === "success");
+}
+
+function loadPending() {
+  pending = null;
+  try {
+    const raw = localStorage.getItem(pendingStorageKey());
+    const p = raw ? (JSON.parse(raw) as Pending) : null;
+    if (p && p.network === network && p.result && byKey.has(p.fromKey) && byKey.has(p.toKey)) pending = p;
+    else if (p) localStorage.removeItem(pendingStorageKey());
+  } catch {
+    pending = null;
+  }
+}
+
+function savePending(p: Pending | null) {
+  pending = p;
+  try {
+    if (p) localStorage.setItem(pendingStorageKey(), JSON.stringify(p));
+    else localStorage.removeItem(pendingStorageKey());
+  } catch {
+    // storage may be blocked; the transfer can still be continued until the tab is closed
+  }
+  renderResume();
+}
+
+function renderResume() {
+  if (!pending || bridging) {
+    resumeBox.hidden = !pending;
+    resumeBtn.disabled = bridging;
+    resumeDismissBtn.disabled = bridging;
+    if (!pending) {
+      setBridgeButtonState();
+      return;
+    }
+  }
+  const p = pending!;
+  const burned = pendingHasBurn(p);
+  resumeBox.hidden = false;
+  setText(resumeText, burned ? "resume.textBurned" : "resume.textOpen", {
+    amount: { amount: p.amount },
+    from: chain(p.fromKey).name,
+    to: chain(p.toKey).name,
+  } as any);
+  setText(resumeBtn, burned ? "resume.continue" : "resume.tryAgain");
+  resumeBtn.disabled = bridging;
+  resumeDismissBtn.disabled = bridging;
+  setBridgeButtonState();
+}
+
+resumeBtn.addEventListener("click", () => {
+  if (pending) void runBridge(pending);
+});
+resumeDismissBtn.addEventListener("click", () => {
+  if (!pending) return;
+  if (pendingHasBurn(pending) && !window.confirm(render(msg("resume.confirmDismiss")))) return;
+  savePending(null);
+  resetSteps();
+  setChip(progressState, "chip.ready");
+  setHint("hint.default");
+});
+
+// ---------------------------------------------------------------------------
 // Progress steps and activity ledger
 // ---------------------------------------------------------------------------
 
@@ -1042,6 +1137,22 @@ function wasRejectedByUser(result: any): boolean {
   return step?.errorCategory === "user_rejected" || isUserRejection(step?.error);
 }
 
+// Show the steps that an earlier attempt already finished (used when continuing a transfer).
+function paintFinishedSteps(result: any, from: ChainInfo, to: ChainInfo) {
+  for (const step of result?.steps ?? []) {
+    const key = stepKeyFor(String(step?.name ?? ""));
+    if (!key) continue;
+    if (step.state === "success") {
+      const stepChain = key === "mint" ? to : from;
+      const hash: string | undefined = step.txHash;
+      const link = hash ? { url: txUrl(stepChain, hash), label: msg("step.link", { tx: shortAddress(hash), chain: stepChain.name }) } : undefined;
+      setStep(key, "done", undefined, link);
+    } else if (step.state === "noop") {
+      setStep(key, "skipped");
+    }
+  }
+}
+
 function lockForm(locked: boolean) {
   for (const b of [fromSelect, toSelect, swapBtn, maxBtn]) b.disabled = locked;
   amountInput.disabled = locked;
@@ -1051,26 +1162,56 @@ function lockForm(locked: boolean) {
   document.body.classList.toggle("is-bridging", locked);
 }
 
-async function runBridge() {
+async function runBridge(resume?: Pending) {
   if (bridging) return;
   if (!connectedProvider || !connectedAddress) {
     await connectBrowserWallet();
     return;
   }
-  const amountError = validateAmount(amountInput.value);
-  if (amountError) {
-    setHint(amountError, "error");
-    return;
+  let amount: string;
+  let from: ChainInfo;
+  let to: ChainInfo;
+  if (resume) {
+    // Continue an unfinished transfer with the same wallet, route and amount.
+    if (connectedAddress.toLowerCase() !== resume.address.toLowerCase()) {
+      setHint(msg("resume.wrongWallet", { address: shortAddress(resume.address) }), "error");
+      return;
+    }
+    // Only a step that spends funds again (no burn yet) needs the mainnet confirmation.
+    if (network === "mainnet" && !pendingHasBurn(resume) && !mainnetAck.checked) {
+      setHint("resume.ackNeeded", "error");
+      return;
+    }
+    amount = resume.amount;
+    from = chain(resume.fromKey);
+    to = chain(resume.toKey);
+    fromKey = resume.fromKey;
+    toKey = resume.toKey;
+    renderRoute();
+  } else {
+    // A transfer whose burn already happened must be finished (or dismissed) before a new one starts.
+    if (pending && pendingHasBurn(pending)) {
+      setBridgeButtonState();
+      return;
+    }
+    const amountError = validateAmount(amountInput.value);
+    if (amountError) {
+      setHint(amountError, "error");
+      return;
+    }
+    if (network === "mainnet" && !mainnetAck.checked) {
+      setBridgeButtonState();
+      return;
+    }
+    // Normalize e.g. "1.", ".5" or "0,5" to "1" / "0.5" before passing it to App Kit.
+    amount = formatUnits(parseUnits(amountValue()!, USDC_DECIMALS), USDC_DECIMALS);
+    from = chain(fromKey);
+    to = chain(toKey);
+    if (pending) savePending(null); // an older attempt that never burned anything
   }
-  if (network === "mainnet" && !mainnetAck.checked) {
-    setBridgeButtonState();
-    return;
-  }
-  // Normalize e.g. "1.", ".5" or "0,5" to "1" / "0.5" before passing it to App Kit.
-  const amount = formatUnits(parseUnits(amountValue()!, USDC_DECIMALS), USDC_DECIMALS);
   const shown = { amount };
-  const from = chain(fromKey);
-  const to = chain(toKey);
+  const startedFrom = from;
+  const startedTo = to;
   run = { from, to };
   bridging = true;
   lockForm(true);
@@ -1078,10 +1219,12 @@ async function runBridge() {
   bridgeBtn.classList.add("loading");
   setText(bridgeBtn, "button.bridging");
   resetSteps();
+  if (resume) paintFinishedSteps(resume.result, from, to);
   stepsEl.classList.add("running");
   setChip(progressState, "chip.inProgress", "live");
   setChip(logStatus, "chip.switching", "live");
-  setStep("approve", "active", "step.preparing");
+  if (!resume) setStep("approve", "active", "step.preparing");
+  renderResume();
   setHint(msg("hint.sending", { amount: shown, from: from.name, to: to.name }));
 
   try {
@@ -1101,27 +1244,36 @@ async function runBridge() {
     await ensureChainRegistered(connectedProvider, from);
     walletChainId = from.chainId;
     updateNetworkInfo();
-    setStep("approve", "active", "step.confirm");
+    if (!resume) setStep("approve", "active", "step.confirm");
     setChip(logStatus, "chip.waitingWallet", "live");
 
-    let result: any = await kit.bridge({
-      from: { adapter, chain: from.key as any },
-      to: { adapter, chain: to.key as any },
-      amount,
-    });
+    let result: any = resume
+      ? await kit.retryBridge(resume.result, { from: adapter, to: adapter })
+      : await kit.bridge({
+          from: { adapter, chain: from.key as any },
+          to: { adapter, chain: to.key as any },
+          amount,
+        });
 
     // Retry once, but never when the user rejected the request in the wallet.
-    if (result.state === "error" && !wasRejectedByUser(result)) {
+    if (!resume && result.state === "error" && !wasRejectedByUser(result)) {
       addLedgerEntry({ title: msg("ledger.retrying"), state: "pending", detail: msg("ledger.retryingDetail") });
       result = await kit.retryBridge(result, { from: adapter, to: adapter });
     }
 
     if (result.state === "error") {
+      // Keep the unfinished transfer so the user can continue it (also after a reload).
+      try {
+        savePending({ network, amount, fromKey: startedFrom.key, toKey: startedTo.key, address: connectedAddress, result: jsonSafe(result) });
+      } catch (saveErr) {
+        console.warn("Could not keep the unfinished transfer:", saveErr);
+      }
       if (wasRejectedByUser(result)) throw new UserRejectedError(msg("hint.txRejected"));
       const failed = failedStep(result);
       throw new LocalizedError(friendlyError(failed?.error, failed?.errorMessage));
     }
 
+    savePending(null);
     for (const k of STEP_ORDER) if (stepEl(k).dataset.state !== "done" && stepEl(k).dataset.state !== "skipped") setStep(k, "done");
     setChip(progressState, "chip.complete", "done");
     setChip(logStatus, "chip.done", "done");
@@ -1143,6 +1295,7 @@ async function runBridge() {
     run = null;
     mainnetAck.checked = false; // confirm again before the next real-funds transfer
     lockForm(false);
+    renderResume();
     refreshBalance();
   }
 }
@@ -1175,7 +1328,7 @@ themeToggle.addEventListener("click", () => {
 // ---------------------------------------------------------------------------
 
 connectBtn.addEventListener("click", connectBrowserWallet);
-bridgeBtn.addEventListener("click", runBridge);
+bridgeBtn.addEventListener("click", () => void runBridge());
 amountInput.addEventListener("input", setBridgeButtonState);
 amountInput.addEventListener("blur", () => {
   const text = amountInput.value.trim();
@@ -1272,6 +1425,8 @@ setHint("hint.default");
 setText(fromBalanceEl, "from.connectHint");
 setText(toMetaEl, "to.sameAddress");
 resetSteps();
+loadPending();
 renderRoute();
+renderResume();
 document.documentElement.classList.remove("i18n-pending");
 void tryRestoreSession();

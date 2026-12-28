@@ -73,6 +73,41 @@ try {
   }
   await page.close();
 
+  // Unfinished transfer: a saved result shows the Continue / Try Again panel and can be dismissed.
+  const keyFor = (net) => (net === "mainnet" ? "rail:pending:mainnet" : "rail:pending");
+  const fake = (net, burned) => JSON.stringify({
+    network: net, amount: "0.5", fromKey: net === "mainnet" ? "Base" : "Base_Sepolia", toKey: net === "mainnet" ? "Arc" : "Arc_Testnet",
+    address: "0x0000000000000000000000000000000000000001",
+    result: { state: "error", steps: [{ name: "approve", state: "success" }, { name: "burn", state: burned ? "success" : "error" }] },
+  });
+  const seed = await open(URL_);
+  await seed.click('#lang-switch [data-lang="en"]'); // an earlier check left the page in Turkish
+  await sleep(200);
+  await seed.evaluate((k, v) => localStorage.setItem(k, v), keyFor("testnet"), fake("testnet", true));
+  await seed.reload({ waitUntil: "networkidle0" });
+  await sleep(300);
+  check(await visible(seed, "#resume"), "saved unfinished transfer shows the resume panel");
+  check((await text(seed, "#resume-btn")) === "Continue Transfer", "burned transfer offers Continue Transfer");
+  check(/0\.5/.test(await text(seed, "#resume-text")), "resume text mentions the amount");
+  seed.once("dialog", (d) => d.accept());
+  await seed.click("#resume-dismiss");
+  await sleep(300);
+  check(!(await visible(seed, "#resume")) && (await seed.evaluate((k) => localStorage.getItem(k), keyFor("testnet"))) === null, "dismiss removes the unfinished transfer");
+  await seed.evaluate((k, v) => localStorage.setItem(k, v), keyFor("testnet"), fake("testnet", false));
+  await seed.reload({ waitUntil: "networkidle0" });
+  await sleep(300);
+  check((await text(seed, "#resume-btn")) === "Try Again", "transfer without a burn offers Try Again");
+  await seed.click('#lang-switch [data-lang="tr"]');
+  await sleep(300);
+  check((await text(seed, "#resume-btn")) === "Tekrar Dene", "resume panel follows the language");
+  await seed.evaluate((k, v) => localStorage.setItem(k, v), keyFor("mainnet"), fake("mainnet", true));
+  await seed.evaluate((k) => localStorage.removeItem(k), keyFor("testnet"));
+  await seed.goto(`${URL_}?network=mainnet`, { waitUntil: "networkidle0" });
+  await sleep(300);
+  check(await visible(seed, "#resume"), "mainnet keeps its own unfinished transfer");
+  await seed.evaluate(() => localStorage.clear());
+  await seed.close();
+
   const deep = await open(`${URL_}?network=mainnet`);
   check((await deep.evaluate(() => document.body.dataset.network)) === "mainnet" && (await visible(deep, "#mainnet-notice")), "deep link ?network=mainnet opens mainnet");
   await deep.close();
