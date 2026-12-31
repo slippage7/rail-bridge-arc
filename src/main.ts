@@ -1068,7 +1068,6 @@ function addLedgerEntry(opts: { title: Text; chain?: ChainInfo; state: "pending"
   const li = el("li", `entry state-${opts.state}`);
   const icon = el("span", "entry-icon", opts.state === "success" ? "✓" : opts.state === "error" ? "!" : "•");
   icon.setAttribute("aria-hidden", "true");
-  const main = el("div", "entry-main");
   const top = el("div", "entry-top");
   const title = el("span", "entry-title");
   setText(title, opts.title);
@@ -1081,13 +1080,13 @@ function addLedgerEntry(opts: { title: Text; chain?: ChainInfo; state: "pending"
   const bottom = el("div", "entry-bottom");
   const detail = el("span", "entry-detail");
   setText(detail, opts.detail);
+  bottom.append(detail);
   const now = new Date();
   const time = el("time", "entry-time");
   time.dateTime = now.toISOString();
   setText(time, "ledger.time", { time: { time: now.toISOString() } });
-  bottom.append(detail, time);
-  main.append(top, bottom);
-  li.append(icon, main);
+  // Grid areas keep the time and the View button in fixed columns, with or without a transaction link.
+  li.append(icon, top, time, bottom);
   if (opts.url) {
     const link = el("a", "entry-link");
     setText(link, "ledger.view");

@@ -440,26 +440,35 @@ html.i18n-pending body { visibility: hidden; }
 .empty-title { font-weight: 650; font-size: 16px; }
 .empty-text { font-size: 14px; color: var(--text-2); max-width: 340px; }
 .entry {
-  display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px; padding: 12px 14px;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "icon top time" "icon bottom link";
+  align-items: center; column-gap: 12px; row-gap: 4px; padding: 12px 14px;
   border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); animation: slideIn 0.3s var(--ease);
 }
-.entry-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.entry-icon { grid-area: icon; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px; align-self: center; }
 .state-success .entry-icon { color: var(--success-text); background: color-mix(in srgb, var(--success) 15%, transparent); }
 .state-error .entry-icon { color: var(--danger-text); background: color-mix(in srgb, var(--danger) 15%, transparent); }
 .state-pending .entry-icon { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.entry-main { min-width: 0; display: grid; gap: 2px; }
-.entry-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.entry-top { grid-area: top; min-width: 0; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
 .entry-title { font-weight: 650; font-size: 14px; }
 .entry-chain { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
-.entry-bottom { display: flex; gap: 10px; font-size: 13.5px; color: var(--text-2); }
-.entry-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry-bottom { grid-area: bottom; min-width: 0; display: flex; align-items: center; min-height: 28px; font-size: 13.5px; color: var(--text-2); }
+.entry-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .state-error .entry-detail { white-space: normal; overflow-wrap: anywhere; color: var(--danger-text); }
-.entry-time { margin-left: auto; flex: none; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.entry-time { grid-area: time; justify-self: end; align-self: start; padding-top: 2px; font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .entry-link {
-  font-size: 14px; font-weight: 600; text-decoration: none; padding: 6px 10px; border-radius: 9px;
-  color: var(--text); border: 1px solid var(--border-strong); transition: background 0.2s;
+  grid-area: link; justify-self: end; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  color: var(--text); border: 1px solid var(--border-strong); transition: background 0.2s, border-color 0.2s;
 }
-.entry-link:hover { background: var(--hover); }
+.entry-link:hover { background: var(--hover); border-color: var(--accent); }
+
+/* Slim scrollbars for the activity list and the chain picker */
+.ledger, .chain-list { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.ledger { padding-right: 6px; scrollbar-gutter: stable; }
+.ledger::-webkit-scrollbar, .chain-list::-webkit-scrollbar { width: 8px; }
+.ledger::-webkit-scrollbar-track, .chain-list::-webkit-scrollbar-track { background: transparent; }
+.ledger::-webkit-scrollbar-thumb, .chain-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+.ledger::-webkit-scrollbar-thumb:hover, .chain-list::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: padding-box; border: 2px solid transparent; }
 
 /* Help card --------------------------------------------------------------- */
 .help-card .card-head { margin-bottom: 16px; }
