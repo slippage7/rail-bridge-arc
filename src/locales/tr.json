@@ -174,7 +174,7 @@
   "activity.desc": "Bu oturumdaki işlemler; her biri kendi blok gezginine bağlanır.",
   "activity.emptyTitle": "Henüz İşlem Yok",
   "activity.emptyText": "Köprülemeyi başlattığınızda harcama onayı, yakma ve basım işlemleriniz burada görünür.",
-  "ledger.tx": "İşlem {hash}",
+  "ledger.tx": "İşlem: {hash}",
   "ledger.confirmed": "Onaylandı",
   "ledger.waiting": "Bekleniyor…",
   "ledger.time": "{time}",

@@ -174,7 +174,7 @@
   "activity.desc": "Transactions from this session, each linked to its block explorer.",
   "activity.emptyTitle": "No Transactions Yet",
   "activity.emptyText": "Your approve, burn and mint transactions will show up here as soon as you start a bridge.",
-  "ledger.tx": "Tx {hash}",
+  "ledger.tx": "Tx: {hash}",
   "ledger.confirmed": "Confirmed",
   "ledger.waiting": "Waiting…",
   "ledger.time": "{time}",

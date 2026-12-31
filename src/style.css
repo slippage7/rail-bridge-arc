@@ -440,7 +440,7 @@ html.i18n-pending body { visibility: hidden; }
 .empty-title { font-weight: 650; font-size: 16px; }
 .empty-text { font-size: 14px; color: var(--text-2); max-width: 340px; }
 .entry {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "icon top time" "icon bottom link";
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) 88px; grid-template-areas: "icon top time" "icon bottom link";
   align-items: center; column-gap: 12px; row-gap: 4px; padding: 12px 14px;
   border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); animation: slideIn 0.3s var(--ease);
 }
@@ -448,15 +448,15 @@ html.i18n-pending body { visibility: hidden; }
 .state-success .entry-icon { color: var(--success-text); background: color-mix(in srgb, var(--success) 15%, transparent); }
 .state-error .entry-icon { color: var(--danger-text); background: color-mix(in srgb, var(--danger) 15%, transparent); }
 .state-pending .entry-icon { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.entry-top { grid-area: top; min-width: 0; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+.entry-top { grid-area: top; min-width: 0; min-height: 24px; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
 .entry-title { font-weight: 650; font-size: 14px; }
 .entry-chain { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
 .entry-bottom { grid-area: bottom; min-width: 0; display: flex; align-items: center; min-height: 28px; font-size: 13.5px; color: var(--text-2); }
 .entry-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .state-error .entry-detail { white-space: normal; overflow-wrap: anywhere; color: var(--danger-text); }
-.entry-time { grid-area: time; justify-self: end; align-self: start; padding-top: 2px; font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-time { grid-area: time; justify-self: stretch; text-align: center; align-self: center; font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .entry-link {
-  grid-area: link; justify-self: end; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 8px;
+  grid-area: link; justify-self: stretch; justify-content: center; display: inline-flex; align-items: center; height: 28px; padding: 0 8px; border-radius: 8px;
   font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
   color: var(--text); border: 1px solid var(--border-strong); transition: background 0.2s, border-color 0.2s;
 }
