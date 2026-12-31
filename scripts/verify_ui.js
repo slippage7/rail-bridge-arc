@@ -281,7 +281,7 @@ await page.evaluate(() => {
   set("attestation", "active", "Waiting for Circle", "step.waitingCircle"); { const li = document.querySelector('[data-step="mint"]'); li.dataset.state = "idle"; const st = li.querySelector(".step-status"); st.removeAttribute("data-i18n"); st.textContent = ""; }
   const a = document.querySelector('[data-step="burn"] .step-link'); a.hidden = false;
   tag(a, "0x8f3a…91c2 on Arc Testnet ↗", "step.link", { tx: "0x8f3a…91c2", chain: "Arc Testnet" });
-  const chip = document.getElementById("progress-state"); tag(chip, "In progress", "chip.inProgress"); chip.className = "state-chip live";
+  const chip = document.getElementById("progress-state"); tag(chip, "In Progress", "chip.inProgress"); chip.className = "state-chip live";
 });
 await page.screenshot({ path: `${OUT}/desktop-dark-progress-preview.png` });
 await fullShot(page, `${OUT}/desktop-dark-full.png`);
