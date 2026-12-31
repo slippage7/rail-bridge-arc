@@ -360,10 +360,18 @@ function normalizeAmount(value: string): string | null {
 }
 
 type Tone = "info" | "success" | "error";
-function toast(title: Text | Key, body: Text | string = "", tone: Tone = "info") {
-  const t = el("div", `toast toast-${tone}`);
+// `logos` shows chain images instead of the round icon; `href` makes the whole toast open that page in a new tab.
+type ToastOptions = { logos?: ChainInfo[]; href?: string };
+function toast(title: Text | Key, body: Text | string = "", tone: Tone = "info", opts: ToastOptions = {}) {
+  const t = el("div", `toast toast-${tone}${opts.href ? " toast-link" : ""}`);
   t.setAttribute("role", tone === "error" ? "alert" : "status");
-  const icon = el("span", "toast-icon", tone === "success" ? "✓" : tone === "error" ? "!" : "i");
+  let icon: HTMLElement;
+  if (opts.logos?.length) {
+    icon = el("span", "logo-pair toast-logos");
+    icon.append(...opts.logos.map((c) => chainLogo(c, "md")));
+  } else {
+    icon = el("span", "toast-icon", tone === "success" ? "✓" : tone === "error" ? "!" : "i");
+  }
   icon.setAttribute("aria-hidden", "true");
   const text = el("div", "toast-text");
   const strong = el("strong");
@@ -377,14 +385,32 @@ function toast(title: Text | Key, body: Text | string = "", tone: Tone = "info")
   const close = el("button", "toast-close", "×");
   close.type = "button";
   setAttr(close, "aria-label", "toast.dismiss");
-  t.append(icon, text, close);
+  let main: HTMLElement;
+  if (opts.href) {
+    const link = el("a", "toast-main") as HTMLAnchorElement;
+    link.href = opts.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    main = link;
+  } else {
+    main = el("div", "toast-main");
+  }
+  main.append(icon, text);
+  t.append(main, close);
   toasts.append(t);
   const remove = () => {
+    clearTimeout(timer);
     t.classList.add("leaving");
     setTimeout(() => t.remove(), 250);
   };
   close.addEventListener("click", remove);
-  setTimeout(remove, tone === "error" ? 9000 : 5500);
+  // A clickable toast stays a little longer, and never disappears while the pointer is on it.
+  const lifetime = tone === "error" ? 9000 : opts.href ? 12000 : 5500;
+  let timer = setTimeout(remove, lifetime);
+  t.addEventListener("mouseenter", () => clearTimeout(timer));
+  t.addEventListener("mouseleave", () => {
+    timer = setTimeout(remove, 4000);
+  });
 }
 
 let hintIsNoGas = false;
@@ -1278,7 +1304,12 @@ async function runBridge(resume?: Pending) {
     setChip(progressState, "chip.complete", "done");
     setChip(logStatus, "chip.done", "done");
     setHint(msg("hint.done", { amount: shown, to: to.name }), "success");
-    toast("toast.bridgeComplete", msg("toast.bridgeCompleteBody", { amount: shown, to: to.name }), "success");
+    // Like a swap notification: both chain logos, and a click opens the mint transaction in a new tab.
+    const doneStep = (key: StepKey) => (result.steps ?? []).find((st: any) => stepKeyFor(String(st?.name ?? "")) === key && st?.txHash);
+    const mintTx: string | undefined = doneStep("mint")?.txHash;
+    const burnTx: string | undefined = doneStep("burn")?.txHash;
+    const href = mintTx ? txUrl(to, mintTx) : burnTx ? txUrl(from, burnTx) : undefined;
+    toast("toast.bridgeComplete", msg("toast.bridgeCompleteBody", { amount: shown, to: to.name }), "success", { logos: [from, to], href });
   } catch (err: any) {
     console.warn("Bridge stopped:", err);
     const rejected = err instanceof UserRejectedError || isUserRejection(err);

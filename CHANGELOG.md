@@ -5,6 +5,7 @@ All notable changes to Rail are listed here. The format follows [Keep a Changelo
 ## [Unreleased]
 
 ### Added
+- The "Bridge complete" notification now shows the source and destination chain logos, and clicking it opens the mint transaction in the block explorer in a new tab.
 - Continue an unfinished transfer. If a bridge stops (wallet prompt closed, network error), Rail keeps the transfer in this browser and shows **Continue Transfer** (after the burn step) or **Try Again** (before it), plus **Dismiss**. It also survives a page reload. Uses App Kit's `retryBridge`; a new transfer is blocked until a burned one is finished or dismissed.
 - `robots.txt`, `sitemap.xml` and basic security headers (`vercel.json`: nosniff, referrer policy, no framing, restricted browser features).
 - A footer line saying that automated tests and CodeQL scanning run on every change, linking to SECURITY.md.
